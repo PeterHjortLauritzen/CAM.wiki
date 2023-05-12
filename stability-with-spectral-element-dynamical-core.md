@@ -44,3 +44,12 @@ se_rsplit = 6
 Only changing this is unstable in sponge.
 
 Increase sponge layer damping?
+
+```
+se_nsplit = 1
+se_rsplit = 6
+se_hypervis_subcycle_sponge = 2
+se_nu_top = 5E5
+```
+
+is stable.
