@@ -24,6 +24,8 @@ Same plot as above but only 3 months average:
 
 ![Screen Shot 2023-05-12 at 9 41 51 AM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/0cbdf6de-3cb1-4672-b930-098c3ee24757)
 
+Looks like up and down-drafts are degraded (too large!)
 
+Abandon this option although it would have been nice to damp all modes the same ...
 
 
