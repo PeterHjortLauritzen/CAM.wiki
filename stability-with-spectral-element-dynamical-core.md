@@ -11,7 +11,9 @@ Code base: https://github.com/PeterHjortLauritzen/CAM/tree/clubb_hb with May 12 
 
 ### Aside: can we reduce divergence damping?
 
+```
 se_nu_p = 1E15
 se_nu = 1E15
 se_nu_div = 1E15
 se_sponge_del4_nu_div_fac = 4
+```
