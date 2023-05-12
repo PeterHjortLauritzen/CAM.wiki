@@ -5,4 +5,4 @@ Welcome to the CAM wiki!
 
 Keeping everything else the same a 
 
-https://github.com/PeterHjortLauritzen/CAM/blob/clubb_hb/src/control/cam_budget.F90
+[code](https://github.com/PeterHjortLauritzen/CAM/blob/clubb_hb/src/control/cam_budget.F90)
