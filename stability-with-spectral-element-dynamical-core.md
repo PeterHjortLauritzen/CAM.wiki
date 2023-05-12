@@ -28,4 +28,15 @@ Looks like up and down-drafts are degraded (too large!)
 
 Abandon this option although it would have been nice to damp all modes the same ...
 
+### Aside: can we make advection faster?
 
+2x CSLAM time-step:
+
+```
+se_nsplit = 1
+se_rsplit = 6
+```
+
+Only changing this is unstable in sponge.
+
+Increase sponge layer damping?
