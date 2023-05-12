@@ -3,6 +3,6 @@ Welcome to the CAM wiki!
 
 ## Effects on FLTHIST_v0c simulations
 
-Keeping everything else the same (i.e. only add HB scheme where CLUBB is not active) using coupled_eval3 code base (tag 6_3_110) and tunings (approximately) 11-month averaged (1 month spinup) OMEGA500 field is mostly positively affected
+Keeping everything else the same (i.e. only add HB scheme where CLUBB is not active) using coupled_eval3 code base (tag 6_3_110) and tunings (approximately) 11-month averaged (1 month spinup) OMEGA500 field is mostly positively affected (upper is reference; lower is HB scheme turned on where CLUBB is not active)
 
 ![Screen Shot 2023-05-12 at 8 44 17 AM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/e2c10a09-4ca7-4e40-825f-34e73c41cb91)
