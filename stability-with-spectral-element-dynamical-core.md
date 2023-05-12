@@ -52,4 +52,7 @@ se_hypervis_subcycle_sponge = 2
 se_nu_top = 5E5
 ```
 
-is stable.
+is stable but even after one month spinup OEMGA500 is noisy (plot shows 1 month average of OMEGA500 for second month of simulation)
+
+![Screen Shot 2023-05-12 at 3 54 46 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/b451c929-41e2-4a19-99a6-12d0068deff0)
+
