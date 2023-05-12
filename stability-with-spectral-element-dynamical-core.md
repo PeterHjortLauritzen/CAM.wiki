@@ -20,4 +20,10 @@ se_nu_div = 1E15
 se_sponge_del4_nu_div_fac = 4
 ```
 
+Same plot as above but only 3 months average:
+
+![Screen Shot 2023-05-12 at 9 41 51 AM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/0cbdf6de-3cb1-4672-b930-098c3ee24757)
+
+
+
 
