@@ -13,6 +13,8 @@ Code base: https://github.com/PeterHjortLauritzen/CAM/tree/clubb_hb with May 12 
 
 ### Aside: can we reduce divergence damping?
 
+HB on and:
+
 ```
 se_nu_p = 1E15
 se_nu = 1E15
@@ -30,7 +32,9 @@ Abandon this option although it would have been nice to damp all modes the same 
 
 ### Aside: can we make advection faster?
 
-2x CSLAM time-step:
+HB on and: 
+
+2x CSLAM time-step
 
 ```
 se_nsplit = 1
