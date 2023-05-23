@@ -66,6 +66,10 @@ se_hypervis_subcycle = 2
 se_nsplit = 5
 ```
 
+Initial condition file  (spun up for 16 days):
+
+/glade/p/cgd/amp/pel/inic/FW2000.ne30pg3_ne30pg3_nlev70.i.nc
+
 These namelist settings give the following stability esistimates:
 
 ```
