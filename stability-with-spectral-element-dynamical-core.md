@@ -68,21 +68,20 @@ se_nsplit = 5
 
 ### What works and what does not work
 
-What does not work:
+What does not work: 
 
-
-Rayleigh friction at model top does not seem to help at all
-dadadj_nlvdry: dry convective adjustment does not seem so do much for max winds in the sponge
+* Rayleigh friction at model top does not seem to help at all
+* dadadj_nlvdry: dry convective adjustment does not seem so do much for max winds in the sponge
 
 What seems to work:
 
-
-Turning on HB eddy scheme (unfortunately CLUBB is on too): source mods here: src/for-hb-hack/
-Spin-up efficiently: Setting se_nsplit =10 and se_nu_div = 3E16 keeps max winds under control
+*Turning on HB eddy scheme (unfortunately CLUBB is on too): source mods here: src/for-hb-hack/
+*Spin-up efficiently: Setting se_nsplit =10 and se_nu_div = 3E16 keeps max winds under control
 (see plot below); I ran 16 day spinup - I think 1 day is enough based on Figure below.
 
-Spin-up results
+Spin-up results:
 
+<img width="1241" alt="spinup" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/abb4deab-61a8-4076-bfd7-8f9352707e13">
 
 Figure shows max wind in level 1 for different configurations. Red line is out of the box with se_nsplit=25; winds almost reach 800m/s and only slowly settle down. X-axis increments are 1.5 minutes so red line is a 1 day run. Green line is se_nsplit=10 and se_nu_div=3E16 (default is se_nu_div=2.5E15). After 1 day the winds are under 400 m/s and much more realistic.
 
