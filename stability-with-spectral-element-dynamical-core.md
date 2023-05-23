@@ -66,6 +66,8 @@ se_hypervis_subcycle = 2
 se_nsplit = 5
 ```
 
+These namelist settings give the following stability esistimates:
+
 ```
 Estimates for maximum stable and actual time-steps for different aspects of algorithm:
 (assume max wind is 400.00000000m/s)
@@ -83,6 +85,17 @@ Estimates for maximum stable and actual time-steps for different aspects of algo
 * dt    (del2 sponge           ; u,v,T,dM) <    7466.28s     90.00s
 * dt    (del2 sponge           ; u,v,T,dM) <   19941.29s     90.00s
 ```
+
+
+Spin-up setting:
+
+```
+se_sponge_del4_lev = 10
+se_nu_div=3E16
+se_hypervis_subcycle = 4
+se_nsplit = 10
+```
+
 
 ### What works and what does not work
 
