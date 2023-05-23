@@ -56,3 +56,12 @@ is stable but even after one month spinup OEMGA500 is noisy (plot shows 1 month 
 
 ![Screen Shot 2023-05-12 at 3 54 46 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/b451c929-41e2-4a19-99a6-12d0068deff0)
 
+## WACCM stability
+
+70-layers stable setting (16 day test after initial spinup):
+
+```
+se_sponge_del4_lev = 6
+se_hypervis_subcycle = 2
+se_nsplit = 5
+```
