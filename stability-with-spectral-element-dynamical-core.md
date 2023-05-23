@@ -75,8 +75,8 @@ What does not work:
 
 What seems to work:
 
-*Turning on HB eddy scheme (unfortunately CLUBB is on too): source mods here: src/for-hb-hack/
-*Spin-up efficiently: Setting se_nsplit =10 and se_nu_div = 3E16 keeps max winds under control
+* Turning on HB eddy scheme (unfortunately CLUBB is on too): source mods here: src/for-hb-hack/
+* Spin-up efficiently: Setting se_nsplit =10 and se_nu_div = 3E16 keeps max winds under control
 (see plot below); I ran 16 day spinup - I think 1 day is enough based on Figure below.
 
 Spin-up results:
