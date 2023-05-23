@@ -96,8 +96,8 @@ Spin-up setting:
 ```
 se_sponge_del4_lev = 10
 se_nu_div=3E16
-se_sponge_del4_nu_fac = 5.0_r8
-se_sponge_del4_nu_div_fac = 7.5_r8
+se_sponge_del4_nu_fac = 5.0
+se_sponge_del4_nu_div_fac = 7.5
 se_hypervis_subcycle  = 4
 se_nsplit = 10
 ```
