@@ -41,6 +41,25 @@ se_nsplit = 1
 se_rsplit = 6
 ```
 
+````
+Estimates for maximum stable and actual time-steps for different aspects of algorithm:
+(assume max wind is 400.00000000m/s)
+(assume max gravity wave speed is 342m/s)
+ 
+* dt_dyn        (time-stepping dycore  ; u,v,T,dM) <     304.38s      90.00s
+* dt_dyn_vis    (hyperviscosity)       ; u,v,T,dM) <      45.30s      45.00s
+* dt_tracer_se  (time-stepping tracers ; q       ) <      92.67s      90.00s
+* dt_tracer_vis (hyperviscosity tracers; q       ) <     339.77s     90.00s
+* dt_tracer_fvm (time-stepping tracers ; q       ) <     555.99s     360.00
+* dt_remap (vertical remap dt)     360.00
+* dt    (del2 sponge           ; u,v,T,dM) <     567.55s     90.00s
+* dt    (del2 sponge           ; u,v,T,dM) <    1188.65s     90.00s
+* dt    (del2 sponge           ; u,v,T,dM) <    2876.98s     90.00s
+* dt    (del2 sponge           ; u,v,T,dM) <    7466.28s     90.00s
+* dt    (del2 sponge           ; u,v,T,dM) <   19941.29s     90.00s
+````
+
+
 Only changing this is unstable in sponge.
 
 Increase sponge layer damping?
@@ -65,6 +84,11 @@ se_sponge_del4_lev = 6
 se_hypervis_subcycle = 2
 se_nsplit = 5
 ```
+
+
+
+  
+
 
 ### What works and what does not work
 
