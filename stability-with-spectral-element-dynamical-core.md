@@ -66,14 +66,6 @@ se_hypervis_subcycle = 2
 se_nsplit = 5
 ```
 
-``
-sss
-``
-
-````
-qqqq
-````
-
 ```
 Estimates for maximum stable and actual time-steps for different aspects of algorithm:
 (assume max wind is 400.00000000m/s)
@@ -91,9 +83,6 @@ Estimates for maximum stable and actual time-steps for different aspects of algo
 * dt    (del2 sponge           ; u,v,T,dM) <    7466.28s     90.00s
 * dt    (del2 sponge           ; u,v,T,dM) <   19941.29s     90.00s
 ```
-
-  
-
 
 ### What works and what does not work
 
