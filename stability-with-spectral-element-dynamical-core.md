@@ -41,7 +41,7 @@ se_nsplit = 1
 se_rsplit = 6
 ```
 
-``
+```
 Estimates for maximum stable and actual time-steps for different aspects of algorithm:
 (assume max wind is 400.00000000m/s)
 (assume max gravity wave speed is 342m/s)
@@ -57,7 +57,7 @@ Estimates for maximum stable and actual time-steps for different aspects of algo
 * dt    (del2 sponge           ; u,v,T,dM) <    2876.98s     90.00s
 * dt    (del2 sponge           ; u,v,T,dM) <    7466.28s     90.00s
 * dt    (del2 sponge           ; u,v,T,dM) <   19941.29s     90.00s
-``
+```
 
 
 Only changing this is unstable in sponge.
