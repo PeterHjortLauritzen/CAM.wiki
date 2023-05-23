@@ -70,7 +70,7 @@ Initial condition file  (spun up for 16 days):
 
 /glade/p/cgd/amp/pel/inic/FW2000.ne30pg3_ne30pg3_nlev70.i.nc
 
-These namelist settings give the following stability esistimates:
+These namelist settings give the following stability estimates:
 
 ```
 Estimates for maximum stable and actual time-steps for different aspects of algorithm:
