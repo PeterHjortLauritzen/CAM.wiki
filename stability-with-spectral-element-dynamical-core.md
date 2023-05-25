@@ -121,5 +121,14 @@ Spin-up results:
 
 Figure shows max wind in level 1 for different configurations. Red line is out of the box with se_nsplit=25; winds almost reach 800m/s and only slowly settle down. X-axis increments are 1.5 minutes so red line is a 1 day run. Green line is se_nsplit=10 and se_nu_div=3E16 (default is se_nu_div=2.5E15). After 1 day the winds are under 400 m/s and much more realistic.
 
+## WACCM 110 layer model
 
+Very hard to spinup. Start with nsplit=100 for 2 days, then 50 for 2 days, then 10 for 5 days and then 6 for 5 days until model was stable with:
 
+```
+se_sponge_del4_lev = 6
+se_hypervis_subcycle  = 2
+se_hypervis_subcycle_sponge  = 2
+se_nu_top = 1E6
+se_nsplit = 5
+```
