@@ -132,6 +132,10 @@ se_hypervis_subcycle_sponge  = 2
 se_nu_top = 1E6
 se_nsplit = 5
 ```
+
 Time-series of max/min wind as a function of time-step. X-axis spans 15 days and started from a 2 days spinup using nplit=100. That last 5 days were run with the above settings.
 <img width="1616" alt="maxwind" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/3e761466-d377-42f7-ab6b-4452e500264f">
 
+Here is spunup initial condition:
+
+/glade/p/cgd/amp/pel/inic/nlev110_FWsc2000climo_ne30pg3_ne30pg3.i.nc
