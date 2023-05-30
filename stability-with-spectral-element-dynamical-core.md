@@ -142,7 +142,7 @@ Here is spunup initial condition:
 
 ## 2 degree WACCM with 135 levels
 
-``
+```
 se_nsplit=5
 se_rsplit=3
 se_qsplit=1
@@ -152,12 +152,13 @@ se_sponge_del4_lev = 6
 se_nu_top=1e6
 se_large_courant_incr = .false.
 se_statefreq       = 144
-``
+```
 
 is unstable in long run.
 
 Suggested setting (stable for 1 year):
 
+```
 se_sponge_del4_lev = 6
 se_sponge_del4_nu_div_fac = 6
 se_hypervis_subcycle = 2
@@ -167,8 +168,9 @@ se_nsplit = 4
 se_large_courant_incr          = .false.
 se_statefreq       = 144
 se_nu_top = 5E6
+```
 
-``
+```
 * dt_dyn        (time-stepping dycore  ; u,v,T,dM) <     570.71s     150.00s
 * dt_dyn_vis    (hyperviscosity)       ; u,v,T,dM) <      86.73s      75.00s
 * dt_tracer_se  (time-stepping tracers ; q       ) <     173.75s     150.00s
@@ -177,4 +179,4 @@ se_nu_top = 5E6
 * dt_remap (vertical remap dt)     450.00
 * dt    (del2 sponge           ; u,v,T,dM) <     181.70s    150.00s
 * dt    (del2 sponge           ; u,v,T,dM) <     909.67s    150.00s
-``
+```
