@@ -181,6 +181,7 @@ se_nu_top = 5E6
 * dt    (del2 sponge           ; u,v,T,dM) <     909.67s    150.00s
 ```
 
-Max/min winds as a function of time (1 year total):
+Max/min winds in level 1 (top layer) as a function of time (1 year total):
+
 <img width="1643" alt="Screen Shot 2023-05-30 at 4 59 59 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/2201b7bd-904c-40f6-9d77-eef7a1d46bc2">
 
