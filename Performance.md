@@ -55,4 +55,6 @@ which may not be necessary. By setting
 ```
 we can reduce se_hypervis_subcycle from 4 to 3. If we decrease se_nu_div from 2.5E15 to 2.0E15 we can reduce se_hypervis_subcycle to 2.
 
+![Screen Shot 2023-07-18 at 4 40 42 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/1a7bef17-3ad2-425c-a010-f56a4983821d)
 
+This leads to slight speed-up (5% speed-up of dycore; cam_run3)
