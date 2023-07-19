@@ -59,9 +59,9 @@ we can reduce se_hypervis_subcycle from 4 to 3. If we decrease se_nu_div from 2.
 
 This leads to slight speed-up (5% speed-up of dycore; cam_run3).
 
-With HB diff it is now possible to run with se_nsplit=1. Changing to nsplit=1 in the optimized se_hypervis_subcycle setup (described above) we get a ~37% speed-up of the dynamical core:
+With HB diff it is now possible to run with se_nsplit=1. Changing to nsplit=1 in the optimized se_hypervis_subcycle setup (described above) we get a ~35% speed-up of the dynamical core:
 
-<img width="1438" alt="Screen Shot 2023-07-19 at 11 03 51 AM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/73dd795f-9faf-4aa1-9e9d-cafe3dcc6e04">
+<img width="1385" alt="Screen Shot 2023-07-19 at 11 22 24 AM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/6b5ef830-b3d0-4f07-983a-c3b0972f82ed">
 
 with the following stability estimates:
 
