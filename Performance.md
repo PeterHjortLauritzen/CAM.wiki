@@ -176,6 +176,8 @@ Performance for Run 5 + keeping water tracers (except Q) fixed using hacked code
 
 ![Screen Shot 2023-07-19 at 5 01 17 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/60be9852-75d1-4d8f-ab8a-ab542585e479)
 
+Vertical remap is not really sped-up (even through we don't do vertical remapping of GLL water tracers except Q)
+
 Consider clean implementation:
 
 - hypervis buffer should only be one
