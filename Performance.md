@@ -171,3 +171,13 @@ Performance comparison between run 1 and run 4:
 Performance comparison between run 3 and run 4
 
 ![Screen Shot 2023-07-19 at 4 10 01 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/6a7340ab-c329-44e1-80e1-b3f012e07bd6)
+
+Performance for Run 5 + keeping water tracers (except Q) fixed using hacked code (same array size but only advection and hypervis on Q; boundary exchange still full Q):
+
+![Screen Shot 2023-07-19 at 5 01 17 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/60be9852-75d1-4d8f-ab8a-ab542585e479)
+
+Consider clean implementation:
+
+- hypervis buffer should only be one
+- sum over fixed species does not need to be re-computed
+
