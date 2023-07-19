@@ -183,3 +183,26 @@ Consider clean implementation:
 - hypervis buffer should only be one
 - sum over fixed species does not need to be re-computed
 
+Other questions:
+
+- why is p_d_coupling so expensive (1.7s compared to 4.84s for the entire dynamical core):
+```
+           stepon_run2                                                      225    225    4        0.9117      0.2990      188     1.7555      223    
+              p_d_coupling                                                   225    225    4        0.9116      0.2989      188     1.7555      223    
+                phys2dyn                                                     225    225    4        0.5883      0.2131      188     1.5995      222    
+                  fvm:fill_halo_phys                                         225    225    4        0.4123      0.0392      188     1.4356      222    
+                p_d_coupling:bndry_exchange                                  225    225    4        0.2484      0.0097      189     0.8556      52     
+                pd_copy                                                      225    225    4        0.0261      0.0202      218     0.0308      1      
+            ionosphere_run2                                                  225    225    4        0.0000      0.0000      26      0.0000      73     
+          CAM_run3                                                           225    225    4        4.0004      3.5746      175     4.8436      19     
+            stepon_run3                                                      225    225    4        4.0004      3.5746      175     4.8436      19     
+              dyn_run                                                        225    225    4        3.9385      3.5039      180     4.7863      19     
+                prim_advec_tracers_fvm                                       225    225    4        1.6111      1.5291      169     1.6664      134    
+                prim_advance_exp                                             225    225    24       1.4929      0.9390      180     2.4137      19     
+                  compute_and_apply_rhs                                      225    225    120      1.1714      0.6649      180     2.0794      19     
+                  advance_hypervis                                           225    225    24       0.2882      0.2400      36      0.4027      134    
+                    sponge_diff                                              225    225    24       0.0702      0.0317      180     0.1216      164    
+                prim_advec_tracers_remap                                     225    225    24       0.4930      0.3768      167     0.6851      180    
+                vertical_remap                                               225    225    4        0.1331      0.1240      222     0.1523      81     
+                applyCAMforcing                                              225    225    24       0.1080      0.0591      222     0.1563      73     
+```
