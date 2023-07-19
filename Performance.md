@@ -57,4 +57,31 @@ we can reduce se_hypervis_subcycle from 4 to 3. If we decrease se_nu_div from 2.
 
 ![Screen Shot 2023-07-18 at 4 40 42 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/1a7bef17-3ad2-425c-a010-f56a4983821d)
 
-This leads to slight speed-up (5% speed-up of dycore; cam_run3)
+This leads to slight speed-up (5% speed-up of dycore; cam_run3).
+
+With HB diff it is now possible to run with se_nsplit=1. Changing to nsplit=1 in the optimized se_hypervis_subcycle setup (described above) we get a ~37% speed-up of the dynamical core:
+
+<img width="1438" alt="Screen Shot 2023-07-19 at 11 03 51 AM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/73dd795f-9faf-4aa1-9e9d-cafe3dcc6e04">
+
+with the following stability estimates:
+
+```
+Estimates for maximum stable and actual time-steps for different aspects of algorithm:
+(assume max wind is 120.00000000m/s)
+(assume max gravity wave speed is 342m/s)
+ 
+* dt_dyn        (time-stepping dycore  ; u,v,T,dM) <     356.00s     300.00s
+* dt_dyn_vis    (hyperviscosity)       ; u,v,T,dM) <     169.89s     150.00s
+* dt_tracer_se  (time-stepping tracers ; q       ) <     308.89s     300.00s
+* dt_tracer_vis (hyperviscosity tracers; q       ) <     339.77s    300.00s
+* dt_tracer_fvm (time-stepping tracers ; q       ) <    1853.31s    1800.00
+* dt_remap (vertical remap dt)    1800.00
+* dt    (del2 sponge           ; u,v,T,dM) <     650.54s    300.00s
+* dt    (del2 sponge           ; u,v,T,dM) <    1653.12s    300.00s
+* dt    (del2 sponge           ; u,v,T,dM) <    4236.65s    300.00s
+* dt    (del2 sponge           ; u,v,T,dM) <   10114.09s    300.00s
+* dt    (del2 sponge           ; u,v,T,dM) <   21734.16s    300.00s
+```
+
+It does mean that if v>60m/s then CSLAM will use a PCoM for the increment for winds above 60m/s which is less accurate.
+
