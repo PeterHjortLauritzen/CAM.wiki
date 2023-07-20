@@ -164,7 +164,7 @@ We need to check if these optimizations carry over to FMT?
 
 #Computational performance
 
-Performance comparison between run 1 and run 4:
+Performance comparison between run 1 and run 4 (reduction in runtime is ~33%):
 
 ![Screen Shot 2023-07-19 at 4 05 14 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/e800305c-d721-41b6-a1b4-10d620fa52b0)
 
