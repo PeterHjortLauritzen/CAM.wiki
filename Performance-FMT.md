@@ -31,3 +31,55 @@ se_sponge_del4_nu_div_fac  = 1
 se_sponge_del4_nu_fac  = 1
 se_sponge_del4_lev = 1
 ```
+
+## 1 month averaged OMEGA500
+
+Out-of-the box:
+
+<img width="1024" alt="Screen Shot 2023-07-20 at 2 59 40 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/61ee214c-2fb8-4087-a347-1f9806365129">
+
+Intermediate optimized model version (referred to as opt1): 
+
+```
+ se_hypervis_subcycle          = 2
+ se_hypervis_subcycle_q       = 1                 
+ se_hypervis_subcycle_sponge  =  1  
+ se_nsplit                    = 2
+ se_nu                        = 1E15
+ se_nu_div                    = 1E15
+ se_nu_top                    = 1.0e6 
+ se_qsplit                    = 1
+ se_rsplit                    = 9
+ se_sponge_del4_lev           = 3 
+ se_sponge_del4_nu_div_fac    = 5 
+ se_sponge_del4_nu_fac        = 7.5 
+```
+
+<img width="1024" alt="Screen Shot 2023-07-20 at 3 02 29 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/caab65bb-d648-4b07-b639-a00fdbbfce2b">
+
+Performance difference (~23% faster): 
+
+<img width="1177" alt="Screen Shot 2023-07-20 at 3 04 16 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/adb4aaef-1b98-480a-bdd4-695fb4952cf5">
+
+### opt2: no increased del4 in sponge
+
+```
+se_nsplit = 2
+se_rsplit = 5
+se_qsplit = 1
+se_hypervis_subcycle = 1
+se_nu_div = 1E15
+se_nu = 1E15
+se_sponge_del4_nu_div_fac  = 1
+se_sponge_del4_nu_fac  = 1
+se_sponge_del4_lev = 1
+```
+<img width="1024" alt="Screen Shot 2023-07-20 at 3 35 48 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/bbb056ab-606f-4a1e-9882-cad1310c29fa">
+
+<img width="1569" alt="Screen Shot 2023-07-20 at 3 39 49 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/ff9e6f22-ed9e-478b-9c44-071100c7829a">
+
+
+<img width="1478" alt="Screen Shot 2023-07-20 at 3 43 16 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/f4815667-1c88-4f3e-bb20-6c0f9d828f95">
+
+
+
