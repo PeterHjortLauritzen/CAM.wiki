@@ -86,4 +86,4 @@ Opt2 is ~43% faster than ref:
 
 Conclusion: hyperviscosity operator is very expensive
 
-
+Note: p_d_coupling takes 160s. All of CSLAM advection takes 539s. Seems way too long ...
