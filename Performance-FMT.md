@@ -76,10 +76,14 @@ se_sponge_del4_lev = 1
 ```
 <img width="1024" alt="Screen Shot 2023-07-20 at 3 35 48 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/bbb056ab-606f-4a1e-9882-cad1310c29fa">
 
+Opt 2 is ~41% faster than opt1:
+
 <img width="1569" alt="Screen Shot 2023-07-20 at 3 39 49 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/ff9e6f22-ed9e-478b-9c44-071100c7829a">
 
+Opt2 is ~74% faster than ref:
 
 <img width="1478" alt="Screen Shot 2023-07-20 at 3 43 16 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/f4815667-1c88-4f3e-bb20-6c0f9d828f95">
 
+Conclusion: hyperviscosity operator is very expensive
 
 
