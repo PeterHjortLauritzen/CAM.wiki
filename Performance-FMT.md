@@ -38,7 +38,7 @@ Out-of-the box:
 
 <img width="1024" alt="Screen Shot 2023-07-20 at 2 59 40 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/61ee214c-2fb8-4087-a347-1f9806365129">
 
-Intermediate optimized model version (referred to as opt1): 
+### opt1: div4=1E15 (instead of 2.5E15)
 
 ```
  se_hypervis_subcycle          = 2
@@ -61,7 +61,7 @@ Performance difference (~23% faster):
 
 <img width="1177" alt="Screen Shot 2023-07-20 at 3 04 16 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/adb4aaef-1b98-480a-bdd4-695fb4952cf5">
 
-### opt2: no increased del4 in sponge
+### opt2: no increased div4 and no increased del4 in sponge
 
 ```
 se_nsplit = 2
@@ -85,5 +85,15 @@ Opt2 is ~43% faster than ref:
 <img width="1478" alt="Screen Shot 2023-07-20 at 3 43 16 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/f4815667-1c88-4f3e-bb20-6c0f9d828f95">
 
 Conclusion: hyperviscosity operator is very expensive
+
+### opt3: opt2+no double eadvection of condensates
+
+<img width="1022" alt="Screen Shot 2023-07-21 at 9 55 02 AM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/8f416115-0326-4c49-b9b0-aa0a6f3c2892">
+
+Computational performance (~10 faster than opt3 and 2x faster than ref):
+
+<img width="1458" alt="Screen Shot 2023-07-21 at 9 57 14 AM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/8c3cf550-4ae2-4771-9c88-0828230a9217">
+<img width="1428" alt="Screen Shot 2023-07-21 at 9 58 45 AM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/21cb8450-3bed-402b-b81e-37647b47529e">
+
 
 Note: p_d_coupling takes 160s. All of CSLAM advection takes 539s. Seems way too long ...
