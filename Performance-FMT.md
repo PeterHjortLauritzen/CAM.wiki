@@ -90,7 +90,7 @@ Conclusion: hyperviscosity operator is very expensive
 
 <img width="1022" alt="Screen Shot 2023-07-21 at 9 55 02 AM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/8f416115-0326-4c49-b9b0-aa0a6f3c2892">
 
-Computational performance (~10 faster than opt3 and 2x faster than ref):
+Computational performance (~10% faster than opt3 and 2x faster than ref):
 
 <img width="1458" alt="Screen Shot 2023-07-21 at 9 57 14 AM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/8c3cf550-4ae2-4771-9c88-0828230a9217">
 <img width="1428" alt="Screen Shot 2023-07-21 at 9 58 45 AM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/21cb8450-3bed-402b-b81e-37647b47529e">
