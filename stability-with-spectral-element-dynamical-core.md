@@ -148,6 +148,34 @@ I am spinning up initial conditions using the FWsc2000 compset which uses specif
 
 ncks -m -A -C -v U,V,T,Q,PS spinup.ic.nc orig.ic.nc
 
+
+## WACCM 135 layer model
+
+Very hard to spin-up:
+
+```
+se_sponge_del4_lev = 30
+se_nu_div=3E16
+se_sponge_del4_nu_fac = 5
+se_sponge_del4_nu_div_fac = 8
+se_hypervis_subcycle  = 4
+se_nsplit = 200
+```
+
+U at level 1 after 0,30,60,90 minutes (note extremrly large unphysical winds triggered by imbalances between flow and orography):
+
+![Screen Shot 2023-09-06 at 4 59 47 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/0500003d-dd53-4a01-9671-e67440d26b59)
+![Screen Shot 2023-09-06 at 4 59 56 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/238c4e4b-4244-4083-a761-9b99aec36594)
+![Screen Shot 2023-09-06 at 5 00 04 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/9f5fd5d7-8030-45ba-a795-89de5e00549d)
+![Screen Shot 2023-09-06 at 5 00 18 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/970d5d93-9524-4763-87c7-e1115dc2a2d8)
+![Screen Shot 2023-09-06 at 5 00 31 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/1a2e46ff-1e59-4355-9b3d-c0069fca062d)
+
+Winds:
+
+![Screen Shot 2023-09-06 at 5 08 08 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/73be4c34-02e4-42a5-993a-1be789e123e5)
+
+Crashes after this ...
+
 ## 2 degree WACCM with 135 levels
 
 ```
