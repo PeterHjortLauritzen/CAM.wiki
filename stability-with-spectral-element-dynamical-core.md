@@ -142,6 +142,12 @@ Here is spunup initial condition:
 
 /glade/p/cgd/amp/pel/inic/nlev110_FWsc2000climo_ne30pg3_ne30pg3.i.nc
 
+## IMPORTANT: FWsc2000 and FW2000
+
+I am spinning up initial conditions using the FWsc2000 compset which uses specified chemistry. If using a spun-up initial condition from an FWsc2000 run in a full chemistry run (FW2000) then the model hangs at the first time-step with many error messages from chemistry in  cesm.log. My process has been to overwrite U,V,T,Q,PS in the non spun-up file with these variables from a FWsc2000 run:
+
+ncks -m -A -C -v U,V,T,Q,PS spinup.ic.nc orig.ic.nc
+
 ## 2 degree WACCM with 135 levels
 
 ```
