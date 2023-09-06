@@ -193,3 +193,28 @@ Max/min winds in level 1 (top layer) as a function of time (1 year total):
 
 <img width="1643" alt="Screen Shot 2023-05-30 at 4 59 59 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/2201b7bd-904c-40f6-9d77-eef7a1d46bc2">
 
+# Changing global attributes
+
+To add file to our input-file server there are mandatory metadata that must be added to the file:
+
+The mandatory metadata is:https://www2.cesm.ucar.edu/working_groups/Atmosphere/amwg_datasets.html
+
+Also, please rename the file to contain _c230622 (or whatever date you update the file) and make any name adjustments (if needed).
+
+Here is a script to change the global attributes (meta data):
+
+```
+#-data_title: Short title of the data
+#-data_summary: Short paragraph about the data.
+#-data_creator: your name and email
+#-cesm_contact: Contact liaison or co-chair of AMWG
+#-creation_date: Full date of dataset creation
+ncatted -O -h -a data_title,global,c,c,"IC file for ne30L70 FW compset" 2.nc
+ncatted -O -h -a data_summary,global,c,c,"This is an initial condition file spun-up for dynamic stability" 2.nc
+ncatted -O -h -a data_creator,global,c,c,"Peter Hjort Lauritzen, pel@ucar.edu" 2.nc
+ncatted -O -h -a cesm_contact,global,c,c,"Peter Hjort Lauritzen" 2.nc
+ncatted -O -h -a creation_date,global,c,c,"09/06/2023" 2.nc
+ncatted -O -h -a update_date,global,c,c,"06/06/2023" 2.nc
+ncatted -O -h -a history,global,c,c,"None" 2.nc
+ncatted -O -h -a data_script,global,c,c,"Unbalanced IC file spun-up using increased filtering and shorter dynamics time-steps; see guidance here: https://github.com/PeterHjortLauritzen/CAM/wiki/stability-with-spectral-element-dynamical-core" 2.nc
+```
