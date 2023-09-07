@@ -176,7 +176,7 @@ Winds:
 
 Crashes after this ... (even with se_nsplit=200).
 
-Ran succesfully when turning on Rayleigh friction:
+Ran succesfully 1 day when turning on Rayleigh friction:
 
 ```
 se_sponge_del4_lev = 30
@@ -191,7 +191,14 @@ raykrange=2
 raytau0=0.005
 ```
 
+U at level 1 after 2h and 1 day:
 
+![Screen Shot 2023-09-07 at 8 20 27 AM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/7c944556-0a49-4b40-ad5b-d5bcde6f85cf)
+![Screen Shot 2023-09-07 at 8 20 39 AM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/93cf973e-f256-4300-a1d9-26a90852a512)
+
+Min/max winds for level 1 after 2h and 1 day:
+
+![Screen Shot 2023-09-07 at 8 19 35 AM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/d04c057e-5700-4bef-9d45-cccb454f41f2)
 
 ## 2 degree WACCM with 135 levels
 
