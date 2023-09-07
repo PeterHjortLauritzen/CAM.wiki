@@ -198,7 +198,8 @@ U at level 1 after 2h and 1 day:
 
 Min/max winds for level 1 after 2h and 1 day:
 
-![Screen Shot 2023-09-07 at 8 19 35 AM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/d04c057e-5700-4bef-9d45-cccb454f41f2)
+![Screen Shot 2023-09-07 at 8 22 59 AM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/e9f81634-074a-45b1-8e4f-b481a9e62e17)
+
 
 ## 2 degree WACCM with 135 levels
 
