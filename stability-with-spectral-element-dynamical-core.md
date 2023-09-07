@@ -174,7 +174,24 @@ Winds:
 
 ![Screen Shot 2023-09-06 at 5 08 08 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/73be4c34-02e4-42a5-993a-1be789e123e5)
 
-Crashes after this ...
+Crashes after this ... (even with se_nsplit=200).
+
+Ran succesfully when turning on Rayleigh friction:
+
+```
+se_sponge_del4_lev = 30
+se_nu_div=3E16
+se_sponge_del4_nu_fac = 5
+se_sponge_del4_nu_div_fac = 10
+se_hypervis_subcycle  = 4
+se_nsplit = 100
+
+rayk0=4
+raykrange=2
+raytau0=0.005
+```
+
+
 
 ## 2 degree WACCM with 135 levels
 
