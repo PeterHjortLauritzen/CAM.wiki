@@ -11,3 +11,13 @@ We are currently pursuing 5 tracks in coupled and a couple in F-case:
 7. Currently only F-case: Rich's ZM depth changes
 
 Notes: we want to adopt 6 when approved. Thereafter we will likely use 4. Note that 7. will likely need re-tuning of CLUBB/MG.
+
+# Climate sensitivity
+
+* [Vince] This paper seems to suggest that CAM7's climate sensitivity is strong even after the ice microphysics has been updated.
+
+https://agupubs.onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2023GL105053
+
+
+
+
