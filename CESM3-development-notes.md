@@ -18,6 +18,10 @@ Notes: we want to adopt 6 when approved. Thereafter we will likely use 4. Note t
 
 https://agupubs.onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2023GL105053
 
+* Paper tries to figure out why E3SM v2 has a lower climate sensitivity than does v1: 
+
+https://d197for5662m48.cloudfront.net/documents/publicationstatus/141241/preprint_pdf/914ed244a862b14ed2465688a0add5c5.pdf
+
 
 
 
