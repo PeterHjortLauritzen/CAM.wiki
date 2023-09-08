@@ -200,6 +200,21 @@ Min/max winds for level 1 after 2h and 1 day:
 
 ![Screen Shot 2023-09-07 at 8 22 59 AM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/e9f81634-074a-45b1-8e4f-b481a9e62e17)
 
+Ran 4 days with:
+
+```
+se_sponge_del4_lev = 30
+se_nu_div=3E16
+se_sponge_del4_nu_fac = 5
+se_sponge_del4_nu_div_fac = 10
+se_hypervis_subcycle  = 4
+se_nsplit = 50
+
+rayk0=4
+raykrange=2
+raytau0=0.01
+```
+
 
 ## 2 degree WACCM with 135 levels
 
