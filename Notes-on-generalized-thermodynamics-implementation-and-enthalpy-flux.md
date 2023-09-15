@@ -33,10 +33,10 @@ they should differ by the reference temperature term on the right-hand side of (
 
 (this is not entirely the case ... why?)
 
-I still hve some conceptual questions:
+I still have some conceptual questions:
 
 * where should we account for the difference between cpsw and cpliq?
-* we still need to varify with MOM developers that it is consistent with MOM to use cpliq, cpice, cpwv for rain, snow and evaporation! The ocean obviously does not have phase changes so everything on the left-hand side of C13 is only sea water (liquid)!
+* we still need to varify with MOM developers that it is consistent with MOM to use cpliq, cpice, cpwv for rain, snow and evaporation! The ocean obviously does not have phase changes so everything on the left-hand side of C13 is only sea water (liquid)! So are we assuming that there is a thin layer where everything is converted to sea water?
 * note that since CAM computes hevap then the ocean receives hevap from the previous ocean time-step (instead of the current one)
 * The time-loop in CAM needs consideration: we call dme_adjust at the end of physics (after tphysac) and not at the end of tphysbc. hrain and hliq contains precipitation from tphysac from previous CAM time-step and tphysbc in the current time-step. So dme_adjust and coupler enthalpy flux are not in sync!
 
