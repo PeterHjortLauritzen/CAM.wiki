@@ -2,7 +2,7 @@
 
 * Jim merged Thomas Toniazzo's CMEPS code into his branch: https://github.com/jedwards4b/CMEPS/pull/2/files
 * Note: This file ```SourceMods/src.drv/esmFldsExchange_cesm_mod.F90``` is still missing - Jim reviewing with Mariana
-* merged Thomas Toniazzo's code for adding ```hrain, hsnow, hevap``` to the coupler fields in CAM; note that fluxes are computed in ```control/camsrfexch.F90```
+* Peter merged Thomas Toniazzo's code for adding ```hrain, hsnow, hevap``` to the coupler fields in CAM; note that fluxes are computed in ```control/camsrfexch.F90```
 * added diagnostics: HRAIN, HSNOW, HEVAP to cam_diagnositcs
 * added debugging diagnostics: 
   * HTOT_ATM_OCN: enthalpy flux + latent heat terms using ice reference state and only over ocean 
@@ -47,7 +47,7 @@ Note that if we compare the right-hand side terms (excluding the radiation and s
 
 ![Screen Shot 2023-09-15 at 3 02 08 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/24a7293c-64d8-4ccd-ab71-6f1d6d55f738)
 
-they should differ by the reference temperature term on the right-hand side of (C13):
+they should differ by the reference temperature term on the right-hand side of (C13) (color bar -20ish to 140ish W/m2):
 
 ![Screen Shot 2023-09-15 at 3 03 44 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/971f2a3b-8bc5-4f31-a78b-48f07a30e4ca)
 
@@ -58,7 +58,7 @@ Plots above are instantaneous output at time-step 3 of an F-case (compute_enthal
 I still have some conceptual questions:
 
 * where should we account for the difference between cpsw and cpliq?
-* we still need to varify with MOM developers that it is consistent with MOM to use cpliq, cpice, cpwv for rain, snow and evaporation! The ocean obviously does not have phase changes so everything on the left-hand side of C13 is only sea water (liquid)! So are we assuming that there is a thin layer where everything is converted to sea water?
+* we still need to varify with MOM developers that it is consistent with MOM to use cpliq, cpice, cpwv for rain, snow and evaporation! The ocean obviously does not have phase changes so everything on the left-hand side of C13 is only sea water (liquid)! So are we assuming that there is a thin layer where everything is converted to sea water? (perhaps see https://journals.ametsoc.org/view/journals/clim/30/22/jcli-d-17-0137.1.xml)
 * note that since CAM computes hevap then the ocean receives hevap from the previous ocean time-step (instead of the current one)
 * The time-loop in CAM needs consideration: we call dme_adjust at the end of physics (after tphysac) and not at the end of tphysbc. hrain and hliq contains precipitation from tphysac from previous CAM time-step and tphysbc in the current time-step. So dme_adjust and coupler enthalpy flux are not in sync!
 
@@ -66,4 +66,4 @@ I still have some conceptual questions:
 
 * Gustavo to check G-case
 * Coupled: Current implementation adds ```hrain_a, hsnow_a, hevap_a, hrofl_a and hrofi_a``` to ```hcorr```. Sanity check this setup!
-* Coupled: If we want to remove ```hrain_a, hsnow_a, hevap_a``` from ```hcorr``` then we need to remove the entalphy flux over ocean in the atmosphere so that the atmosphere energy fixer does not fix that part! How do we doo that? See comment on CAM time-loop above!
+* Coupled: If we want to remove ```hrain_a, hsnow_a, hevap_a``` from ```hcorr``` then we need to remove the entalphy flux over ocean in the atmosphere so that the atmosphere energy fixer does not fix that part! How do we do that? See comment on CAM time-loop above!
