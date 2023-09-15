@@ -8,12 +8,24 @@
 
 Code is in this branch (based on cam6_3_119 - the tag we are currently using for coupled runs):
 
-https://github.com/PeterHjortLauritzen/CAM/tree/cam-h
+```
+git clone https://github.com/PeterHjortLauritzen/CAM cam-h
+cd cam-h
+git checkout cam-h
+```
+
+and remember Jim's CMEPS branch:
+
+```
+cd cesm/components/cmeps
+git remote add jimdev https://github.com/jedwards4b/CMEPS.git
+git fetch jimdev
+git checkout enthalpy_corrections
+```
 
 The atmosphere uses an ice reference state:
 
 ![Screen Shot 2023-09-15 at 2 50 38 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/3c290b26-ae8c-4c74-bea6-30f87694c49f)
-
 
 where the reference temperature is 0K (and h_00^{(ice)} is zero).
 
@@ -40,25 +52,8 @@ I still have some conceptual questions:
 * note that since CAM computes hevap then the ocean receives hevap from the previous ocean time-step (instead of the current one)
 * The time-loop in CAM needs consideration: we call dme_adjust at the end of physics (after tphysac) and not at the end of tphysbc. hrain and hliq contains precipitation from tphysac from previous CAM time-step and tphysbc in the current time-step. So dme_adjust and coupler enthalpy flux are not in sync!
 
-# Experimental code in CAM
+## Possible next steps
 
-Using ```cam-enthalpy``` branch.
-
-* Change %s to energy conserved by physics:
-  * introduce function to compute energy (get_conserved_energy) and inverse function to extract T (get_inverse_conserved_energy) to use in physics_update
-
-
-
-
-
-Clean-up:
-
-* change get_hydrostatic_energy to use get_conserved_energy
-* clean-up get_conserved_energy (unused variables, comments to define variables, ...)
-* clean-up get_inverse_conserved_energy (unused variables, comments to define variables, ...)
-* remove uncommnted endrun from dynamics/mpas/dycore_budget.F90
-* we are breaking sub-columns
-
-Regression testing (QPC6: SE, SE-CSLAM, FV, MPAS):
-
-* 
+* Gustavo to check G-case
+* Coupled: Current implementation adds ```hrain_a, hsnow_a, hevap_a, hrofl_a and hrofi_a``` to ```hcorr```. Sanity check this setup!
+* Coupled: If we want to remove ```hrain_a, hsnow_a, hevap_a``` from ```hcorr``` then we need to remove the entalphy flux over ocean in the atmosphere so that the atmosphere energy fixer does not fix that part! How do we doo that? See comment on CAM time-loop above!
