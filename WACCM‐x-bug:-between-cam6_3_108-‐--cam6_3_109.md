@@ -3,7 +3,15 @@
 Issue:
 
 cam6_3_109 and later:  Very cold summer mesopause temperature and very large gravity wave forcing
+
 cam6_3_108: looks fine
+
+Solution to issue is here: https://github.com/ESCOMP/CAM/issues/885 (below are some notes during the investigative process)
+
+At time-stamp 1800 PS in 109 minus 108 look very different:
+
+![Screen Shot 2023-09-15 at 10 45 13 AM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/d58bc6ba-dd34-408f-adf7-fec87158bf7c)
+
 
 Lots of thermodynamic changes went into cam6_3_109. The issue is with FV using WACCM-x.
 
