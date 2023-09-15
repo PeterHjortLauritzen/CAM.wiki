@@ -1,7 +1,7 @@
 # Implementation log
 
 * Jim merged Thomas Toniazzo's CMEPS code into his branch: https://github.com/jedwards4b/CMEPS/pull/2/files
-  Note: This file ```SourceMods/src.drv/esmFldsExchange_cesm_mod.F90``` is still missing - Jim reviewing with Mariana
+* Note: This file ```SourceMods/src.drv/esmFldsExchange_cesm_mod.F90``` is still missing - Jim reviewing with Mariana
 * merged Thomas Toniazzo's code for adding ```hrain, hsnow, hevap``` to the coupler fields in CAM; note that fluxes are computed in ```control/camsrfexch.F90```
 * added diagnostics: HRAIN, HSNOW, HEVAP to cam_diagnositcs
 * added debugging diagnostics: 
@@ -16,13 +16,19 @@ cd cam-h
 git checkout cam-h
 ```
 
-and remember Jim's CMEPS branch:
+and remember to check out Jim's CMEPS branch:
 
 ```
 cd cesm/components/cmeps
 git remote add jimdev https://github.com/jedwards4b/CMEPS.git
 git fetch jimdev
 git checkout enthalpy_corrections
+```
+
+To turn on CMEPS enthalpy code:
+
+```
+compute_enthalpy=.true. in user_nl_drv
 ```
 
 The atmosphere uses an ice reference state:
@@ -46,6 +52,8 @@ they should differ by the reference temperature term on the right-hand side of (
 ![Screen Shot 2023-09-15 at 3 03 44 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/971f2a3b-8bc5-4f31-a78b-48f07a30e4ca)
 
 (this is not entirely the case ... why?)
+
+Plots above are instantaneous output at time-step 3 of an F-case (compute_enthalpy=.false.).
 
 I still have some conceptual questions:
 
