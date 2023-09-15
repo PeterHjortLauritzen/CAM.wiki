@@ -1,6 +1,8 @@
 # Implementation log
 
-* merged Thomas Toniazzo's code for adding ```hrain, hsnow, hevap``` to the coupler; note that fluxes are computed in ```control/camsrfexch.F90```
+* Jim merged Thomas Toniazzo's CMEPS code into his branch: https://github.com/jedwards4b/CMEPS/pull/2/files
+  Note: This file ```SourceMods/src.drv/esmFldsExchange_cesm_mod.F90``` is still missing - Jim reviewing with Mariana
+* merged Thomas Toniazzo's code for adding ```hrain, hsnow, hevap``` to the coupler fields in CAM; note that fluxes are computed in ```control/camsrfexch.F90```
 * added diagnostics: HRAIN, HSNOW, HEVAP to cam_diagnositcs
 * added debugging diagnostics: 
   * HTOT_ATM_OCN: enthalpy flux + latent heat terms using ice reference state and only over ocean 
