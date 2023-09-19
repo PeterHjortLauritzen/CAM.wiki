@@ -41,7 +41,14 @@ The ocean uses a liquid reference state:
 
 ![Screen Shot 2023-09-15 at 2 50 46 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/9ad83a7e-cf28-4e48-bee8-0bcb7654c6eb)
 
-where the reference temperature is 273.15K (and h_00^{(liq)} is zero [note typo in equation above h_00^{(wv)}]
+where the reference temperature is 273.15K (and h_00^{(liq)} is zero [note typo in equation above h_00^{(wv)}].
+
+Equation (C13) can also be written as
+
+![Screen Shot 2023-09-19 at 4 28 59 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/46117984-0ad6-4870-b228-6adb4bdf4eaf)
+
+Note that if we assume constant latent heats (L(T)=L_00) then this equation reduces to what MOM is currently using (cp(liq) for all the entalphy flux terms).
+
 
 Note that if we compare the right-hand side terms (excluding the radiation and sensible heat flux terms) for the ice (below left - color scale from -100 to 800 W/m2) and liquid reference state (below right - color scale from -100 to 800 W/m2), 
 
