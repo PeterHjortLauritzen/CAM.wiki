@@ -31,6 +31,13 @@ To turn on CMEPS enthalpy code:
 compute_enthalpy=.true. in user_nl_drv
 ```
 
+Fixer code here:
+
+```
+components/cmeps/mediator/med_enthalpy_mod.F90
+```
+
+
 The atmosphere uses an ice reference state:
 
 ![Screen Shot 2023-09-15 at 2 50 38 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/3c290b26-ae8c-4c74-bea6-30f87694c49f)
