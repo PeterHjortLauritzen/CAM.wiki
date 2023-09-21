@@ -19,7 +19,7 @@ git checkout cam-h
 and remember to check out Jim's CMEPS branch:
 
 ```
-cd cesm/components/cmeps
+cd components/cmeps
 git remote add jimdev https://github.com/jedwards4b/CMEPS.git
 git fetch jimdev
 git checkout enthalpy_corrections
