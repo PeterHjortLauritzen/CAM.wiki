@@ -221,6 +221,30 @@ Sasha ran a couple of years with b spun-up initial condition:
 
 Sill getting spiles in wind close to 600m/s!
 
+```
+  sponge_del4_nu_fac     =  0.50E+01
+  sponge_del4_nu_div_fac =  0.75E+01
+  sponge_del4_lev        = 10
+  se_hypervis_subcycle        = 2
+  se_hypervis_subcycle_sponge = 1
+  se_hypervis_subcycle_q      = 1
+  se_nu_top                     =  0.10E+07
+  se_rsplit                     = 4
+```
+
+```
+* dt_dyn        (time-stepping dycore  ; u,v,T,dM) <     304.38s      90.00s
+* dt_dyn_vis    (hyperviscosity)       ; u,v,T,dM) <      45.30s      45.00s
+* dt_tracer_se  (time-stepping tracers ; q       ) <      92.67s      90.00s
+* dt_tracer_vis (hyperviscosity tracers; q       ) <     339.77s     90.00s
+* dt_tracer_fvm (time-stepping tracers ; q       ) <     555.99s     360.00
+* dt_remap (vertical remap dt)     360.00
+* dt    (del2 sponge           ; u,v,T,dM) <     258.42s     90.00s
+* dt    (del2 sponge           ; u,v,T,dM) <    1293.75s     90.00s
+ 
+```
+
+
 
 ## 2 degree WACCM with 135 levels
 
