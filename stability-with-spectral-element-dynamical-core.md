@@ -215,6 +215,12 @@ raykrange=2
 raytau0=0.01
 ```
 
+Sasha ran a couple of years with b spun-up initial condition:
+
+<img width="1672" alt="Screen Shot 2023-09-22 at 11 29 58 AM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/995ae2ce-c3dd-4a73-954d-21f325600c19">
+
+Sill getting spiles in wind close to 600m/s!
+
 
 ## 2 degree WACCM with 135 levels
 
