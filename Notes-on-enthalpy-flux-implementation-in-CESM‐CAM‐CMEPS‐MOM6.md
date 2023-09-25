@@ -14,6 +14,7 @@ Code is in this branch (based on cam6_3_119 - the tag we are currently using for
 git clone https://github.com/PeterHjortLauritzen/CAM cam-h
 cd cam-h
 git checkout cam-h
+./manage_externals/checkout_externals
 ```
 
 and remember to check out Jim's CMEPS branch:
