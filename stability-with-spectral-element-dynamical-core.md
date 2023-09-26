@@ -244,7 +244,11 @@ Sill getting spiles in wind close to 600m/s!
  
 ```
 
+# WACCM-x spin-up
 
+Since we changes topography many of the IC files make the model unstable. Trying to copy PS from a spun-up simulation to the unstable IC file:
+
+ncks -m -A -C -v PS ps.nc ic.nc
 
 ## 2 degree WACCM with 135 levels
 
