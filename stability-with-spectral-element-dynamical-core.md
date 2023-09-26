@@ -250,6 +250,16 @@ Since we changes topography many of the IC files make the model unstable. Trying
 
 ncks -m -A -C -v PS ps.nc ic.nc
 
+```
+se_statefreq       = 50
+se_nsplit =  50
+se_sponge_del4_lev = 120
+se_nu_p = 7.5E16
+inithist='6-HOURLY'
+```
+
+Setting ```se_nu_p = 7.5E16``` seems to help at lot!
+
 ## 2 degree WACCM with 135 levels
 
 ```
