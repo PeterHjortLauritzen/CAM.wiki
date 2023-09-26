@@ -260,7 +260,7 @@ se_nu_p = 7.5E16
 inithist='6-HOURLY'
 ```
 
-With new IC file:
+With new IC file run 6 hours (could also have run previous setup 12 hours):
 
 ```
 se_statefreq       = 10
