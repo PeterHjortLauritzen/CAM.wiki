@@ -267,6 +267,8 @@ se_statefreq       = 10
 se_nsplit =  10
 se_sponge_del4_lev = 120
 se_nu_p = 7.5E16
+se_hypervis_subcycle           = 14 
+se_hypervis_subcycle_q         = 2
 inithist='6-HOURLY'
 ```
 
