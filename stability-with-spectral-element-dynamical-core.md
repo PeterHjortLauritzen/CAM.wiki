@@ -287,6 +287,10 @@ se_nu = 1E16
 
 with a hybrid PGF formulation (```se_pgf_formulation=3```).
 
+After spin-up here are is max wind at level 1 and 16 for an 8 day run:
+
+![Screen Shot 2023-10-05 at 7 22 04 AM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/65be7688-6f28-4731-912c-41e9171652df)
+
 ## 2 degree WACCM with 135 levels
 
 ```
