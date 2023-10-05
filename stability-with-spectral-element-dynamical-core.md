@@ -272,7 +272,20 @@ se_hypervis_subcycle_q         = 2
 inithist='6-HOURLY'
 ```
 
-Setting ```se_nu_p = 7.5E16``` seems to help at lot!
+Setting ```se_nu_p = 7.5E16``` seems to help at lot! That said, this created strong topo signature in OMEGA500.
+
+Final spin-up used
+
+```
+se_sponge_del4_lev = 50
+se_sponge_del4_lev = 5
+se_sponge_del4_nu_div_fac = 2
+se_statefreq       = 20
+se_nsplit =  20
+se_nu = 1E16
+```
+
+with a hybrid PGF formulation (```se_pgf_formulation=3```).
 
 ## 2 degree WACCM with 135 levels
 
