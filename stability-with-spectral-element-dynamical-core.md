@@ -291,6 +291,23 @@ After spin-up here are is max wind at level 1 and 16 for an 8 day run:
 
 ![Screen Shot 2023-10-05 at 7 22 04 AM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/65be7688-6f28-4731-912c-41e9171652df)
 
+One thing I did not realize was that the namelist default sets:
+
+```
+<se_nu>-1</se_nu>
+<se_nu waccmx="1">5.e15</se_nu>
+
+<se_nu_div> -1 </se_nu_div>
+<se_nu_div waccmx="1"> 10.e15 </se_nu_div>
+
+<se_nu_p>-1 </se_nu_p>
+
+<se_nu_top                                   > 1.25e5 </se_nu_top>
+<se_nu_top waccmx="1"                        > 1.0e6 </se_nu_top>
+<se_nu_top model_top="mt"                    > 1.0e6 </se_nu_top>
+
+```
+
 ## 2 degree WACCM with 135 levels
 
 ```
