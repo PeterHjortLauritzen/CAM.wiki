@@ -89,3 +89,7 @@ My (Thomas Toniazzo's; TT's) thoughts on these points:
 * Coupled: If we want to remove ```hrain_a, hsnow_a, hevap_a``` from ```hcorr``` then we need to remove the entalphy flux over ocean in the atmosphere so that the atmosphere energy fixer does not fix that part! How do we do that? See comment on CAM time-loop above!
 
 TT: I have devised a way to match hrain etc as computed or passed in camsrfexch to the ocean with the fluxes computed in the atmospheric column by physics_dme_bflux. Will test it soon. 
+
+## updates
+
+* In the testing of the new code we found that computing hrain_a, sending it to the coupler where it is mapped conervatively using the PCoM, and then subtracting the reference term ```(F^{(liq)*Tref*cpliq})``` leads to noisy enthalpy fluxes because ```F^{(liq)}``` is mapped conservtively with PCoM and 
