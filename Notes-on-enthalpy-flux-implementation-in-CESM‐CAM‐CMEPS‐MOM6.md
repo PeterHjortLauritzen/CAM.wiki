@@ -106,7 +106,7 @@ When computing ```(F^{(evap)*SST*cpliq}-F^{(evap)*Tref*cpliq})``` in the atmosph
 
 ```hevap``` still looks a little "blocky" because the atmosphere resolution is slightly less than MOM resolution. This could be an issue for configurations where the ocean resolution is much higher than the atmosphere resolution!
 
-Next steps: ```hcorr``` in the coupler can no longer fix atmosphere enthalpy (since we only have enthalpy fluxes with ocean reference state in the coupler); in any case it does not seem to be an ideal solution to fix enthalpy fluxes with a sensible heat-flux from the ocean (I think!)
+Next steps: ```hcorr``` in the coupler can no longer fix atmosphere enthalpy (since we only have enthalpy fluxes with ocean reference state in the coupler); in any case it does not seem to be an ideal solution to fix enthalpy fluxes with a sensible heat-flux from the ocean anyway!
 
 
  => need to go to next step where the energy fixer does not fix enthalpy flux over ocean (hence no need for ```hcorr```). This can either be done by subtracting atmosphere enthalpy flux from ```state%te_cur(:,dyn_te_idx)``` before the call
