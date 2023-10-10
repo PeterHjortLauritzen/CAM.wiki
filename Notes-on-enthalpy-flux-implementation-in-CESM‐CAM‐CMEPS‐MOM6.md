@@ -94,10 +94,12 @@ TT: I have devised a way to match hrain etc as computed or passed in camsrfexch 
 
 * In the testing of the new code we found that computing hevap_a, sending it to the coupler where it is mapped conervatively using the PCoM, and then subtracting the reference term ```(F^{(evap)*Tref*cpliq})``` leads to noisy enthalpy fluxes because ```F^{(evap)}``` in the coupler is from the current time-step whereas ```F^{(evap)}``` in CAM is from the previous time-step.
 
+<img width="525" alt="Screen Shot 2023-10-10 at 3 07 39 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/a55c65d4-0e19-4764-a19f-f1611e79619c">
 <img width="1066" alt="Screen Shot 2023-10-10 at 3 03 55 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/99cf40b3-be97-4165-90f7-774b26958969">
 
 When computing ```(F^{(evap)*SST*cpliq}-F^{(evap)*Tref*cpliq})``` in the atmosphere and sending it to the coupler the noise goes away
 
+<img width="525" alt="Screen Shot 2023-10-10 at 3 07 39 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/a55c65d4-0e19-4764-a19f-f1611e79619c">
 <img width="1063" alt="Screen Shot 2023-10-10 at 3 06 04 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/368410a1-0d50-49fc-b852-36aea02fccef">
 
 
