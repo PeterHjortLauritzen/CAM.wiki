@@ -90,6 +90,6 @@ My (Thomas Toniazzo's; TT's) thoughts on these points:
 
 TT: I have devised a way to match hrain etc as computed or passed in camsrfexch to the ocean with the fluxes computed in the atmospheric column by physics_dme_bflux. Will test it soon. 
 
-## updates
+## updates (10/8/2023)
 
-* In the testing of the new code we found that computing hrain_a, sending it to the coupler where it is mapped conervatively using the PCoM, and then subtracting the reference term ```(F^{(liq)*Tref*cpliq})``` leads to noisy enthalpy fluxes because ```F^{(liq)}``` is mapped conservtively with PCoM and 
+* In the testing of the new code we found that computing hevap_a, sending it to the coupler where it is mapped conervatively using the PCoM, and then subtracting the reference term ```(F^{(evap)*Tref*cpliq})``` leads to noisy enthalpy fluxes because ```F^{(evap)}``` in the coupler is from the current time-step whereas ```F^{(evap)}``` in CAM is from the previous time-step.
