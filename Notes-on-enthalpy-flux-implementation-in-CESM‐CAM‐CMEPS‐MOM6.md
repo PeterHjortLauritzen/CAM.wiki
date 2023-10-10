@@ -102,4 +102,5 @@ When computing ```(F^{(evap)*SST*cpliq}-F^{(evap)*Tref*cpliq})``` in the atmosph
 <img width="525" alt="Screen Shot 2023-10-10 at 3 07 39 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/a55c65d4-0e19-4764-a19f-f1611e79619c">
 <img width="1063" alt="Screen Shot 2023-10-10 at 3 06 04 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/368410a1-0d50-49fc-b852-36aea02fccef">
 
+```hevap``` still looks a little "blocky" because the atmosphere resolution is slightly less that MOM resolution.
 
