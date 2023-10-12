@@ -97,3 +97,5 @@ Computational performance (~10% faster than opt3 and 2x faster than ref):
 
 
 Note: p_d_coupling takes 160s. All of CSLAM advection takes 539s. Seems way too long ...
+
+Note: spectral-element advection even with one tracer is quite expensive; try not to advect spectral-element tracers at all (try moist baroclinic wave to see how well balance is maintained)
