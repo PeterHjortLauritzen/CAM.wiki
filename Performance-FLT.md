@@ -1,5 +1,55 @@
 # FLT configuration
 
+## new experiments
+
+```
+se_nsplit = 2
+se_rsplit = 3
+se_qsplit = 1
+se_hypervis_subcycle = 1
+se_nu_div = 1E15
+se_nu = 1E15
+se_sponge_del4_nu_div_fac  = 1
+se_sponge_del4_nu_fac  = 1
+se_sponge_del4_lev = 1
+se_hypervis_subcycle_sponge = 3
+```
+
+using cam6_3_132 and sourceMod in prim_driver.F90
+
+```
+> #ifdef trunk
+292c292,306
+< 
+---
+> #else
+>     if (nsplit/=1) then
+>       call ApplyCAMForcing(elem,fvm,tl%n0,n0_qdp,dt_remap,dt_phys,nets,nete,nsubstep)
+>     end if
+>     call tot_energy_dyn(elem,fvm,nets,nete,tl%n0,n0_qdp,'dBD')    
+>     do r=1,rsplit
+>       if (r.ne.1) call TimeLevel_update(tl,"leapfrog")
+>       !
+>       ! if nsplit==1 and physics time-step is long then there will be noise in the
+>       ! pressure field; hence "dripple" in tendencies
+>       !
+>       if (nsplit==1) call ApplyCAMForcing(elem,fvm,tl%n0,n0_qdp,dt,dt_phys,nets,nete,r)
+>       call prim_step(elem, fvm, hybrid,nets,nete, dt, tl, hvcoord,r)
+>     enddo
+> #endif
+557c571
+<       call Prim_Advec_Tracers_remap(elem, deriv,hvcoord,hybridnew,dt_q,tl,nets,nete)
+---
+> !      call Prim_Advec_Tracers_remap(elem, deriv,hvcoord,hybridnew,dt_q,tl,nets,nete)
+```
+
+With some I/O the model runs 52s/day compared to baseline 68s/day on Derecho (~26% speed-up). 
+
+OMEGA500 1 month average (month 3 in run) has much more structure in the speed-up version (left optimized; right baseline):
+
+![Screen Shot 2023-10-18 at 4 13 30 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/b5d21d8b-afb2-475e-9266-ed325a333467)
+
+
 ## Performance of out-of-the-box
 
 Here is a break down of the dynamical core timings (normalized by total dynamical core timing):
