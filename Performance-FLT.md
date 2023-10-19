@@ -49,6 +49,18 @@ OMEGA500 1 month average (month 3 in run) has much more structure in the speed-u
 
 ![Screen Shot 2023-10-18 at 4 13 30 PM](https://github.com/PeterHjortLauritzen/CAM/assets/8782989/b5d21d8b-afb2-475e-9266-ed325a333467)
 
+```
+se_hypervis_subcycle = 3
+se_nu_div = 1E15
+se_nu = 1E15
+se_sponge_del4_nu_div_fac  = 3
+se_sponge_del4_nu_fac  = 3
+se_sponge_del4_lev = 3
+se_hypervis_subcycle_sponge = 3
+
+```
+
+unstable
 
 ## Performance of out-of-the-box
 
