@@ -13,7 +13,7 @@ se_sponge_del4_lev = 10
 se_hypervis_subcycle_sponge = 3
 ```
 
-unstable
+unstable (after 40 days)
 
 ```
 se_nsplit = 2
