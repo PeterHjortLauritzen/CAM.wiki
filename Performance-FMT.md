@@ -1,3 +1,20 @@
+# new
+
+```
+se_nsplit = 2
+se_rsplit = 3
+se_qsplit = 1
+se_hypervis_subcycle = 3
+se_nu_div = 1E15
+se_nu = 1E15
+se_sponge_del4_nu_div_fac  = 3
+se_sponge_del4_nu_fac  = 3
+se_sponge_del4_lev = 10
+se_hypervis_subcycle_sponge = 3
+```
+
+ unstable
+
 Current default namelist setting for ~80km top model (FMT):
 
 ```
