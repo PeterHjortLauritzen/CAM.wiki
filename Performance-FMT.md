@@ -32,6 +32,22 @@ se_sponge_del4_nu_fac  = 1
 se_sponge_del4_lev = 1
 ```
 
+Unstable:
+
+```
+se_nsplit = 2
+se_rsplit = 3
+se_qsplit = 1
+se_hypervis_subcycle = 3
+se_nu_div = 1E15
+se_nu = 1E15
+se_sponge_del4_nu_div_fac  = 3
+se_sponge_del4_nu_fac  = 3
+se_sponge_del4_lev = 3
+se_hypervis_subcycle_sponge = 3
+```
+
+
 ## 1 month averaged OMEGA500
 
 Out-of-the box:
