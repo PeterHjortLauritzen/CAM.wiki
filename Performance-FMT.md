@@ -20,6 +20,21 @@ stable for 180 days!
 se_nsplit = 2
 se_rsplit = 3
 se_qsplit = 1
+se_hypervis_subcycle = 3
+se_nu_div = 1E15
+se_nu = 1E15
+se_sponge_del4_nu_div_fac  = 2.5
+se_sponge_del4_nu_fac  = 1
+se_sponge_del4_lev = 45
+se_hypervis_subcycle_sponge = 3
+```
+
+unstable
+
+```
+se_nsplit = 2
+se_rsplit = 3
+se_qsplit = 1
 se_hypervis_subcycle = 15
 se_nu_div = 1E15
 se_nu = 1E15
