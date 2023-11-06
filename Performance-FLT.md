@@ -12,9 +12,11 @@ Region                       ref.    opt      Mean (s)
 dyn_run                      9252   6366 
    prim_advance_exp          5282   4659  (horizontal dycore)
    prim_advec_tracers_fvm    2742   1364  (CSLAM advection)
-   prim_advec_tracers_remap   588      0   (SE advection)
-   vertical_remap             197    96   (vertical remap)
+   prim_advec_tracers_remap   588      0  (SE advection)
+   vertical_remap             197     96  (vertical remap)
 ```
+
+Dycore runs 45% faster. Could run even faster if we could reduce increased hyperviscosity!
 
 ## older experiments
 
