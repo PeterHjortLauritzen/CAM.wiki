@@ -2,7 +2,7 @@
 
 Attempts at running with ```se_nsplit=1``` without increasing ```se_nu_top``` are failing in the month of June. Added vertical diffusion in physics similar to sponge layer. That runs stably.
 
-## Performance: FLT baseline cam6_3_132
+## Performance: FLT baseline cam6_3_132 (using 2160 tasks on Derecho)
 
 <img width="1410" alt="Screenshot 2023-11-06 at 3 10 32 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/685ff2a7-bfbd-404c-b4db-0bc69adc308d">
 
