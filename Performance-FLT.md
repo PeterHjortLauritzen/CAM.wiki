@@ -18,7 +18,7 @@ dyn_run                      9252   6366
    vertical_remap             197     96  (vertical remap)
 ```
 
-Dycore runs 45% faster. Could run even faster if we could reduce increased hyperviscosity!
+Dycore runs 45% faster. CSLAM advection 2x faster.
 
 ## older experiments
 
