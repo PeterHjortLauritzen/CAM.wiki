@@ -6,6 +6,8 @@ Attempts at running with ```se_nsplit=1``` without increasing ```se_nu_top``` ar
 
 <img width="1410" alt="Screenshot 2023-11-06 at 3 10 32 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/685ff2a7-bfbd-404c-b4db-0bc69adc308d">
 
+Overall model runs ~14% faster.
+
 ```
 Region                       ref.    opt      Mean (s) 
 ========================================================
