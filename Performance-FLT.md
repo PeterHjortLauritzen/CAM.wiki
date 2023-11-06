@@ -6,8 +6,15 @@ Attempts at running with ```se_nsplit=1``` without increasing ```se_nu_top``` ar
 
 <img width="1410" alt="Screenshot 2023-11-06 at 3 10 32 PM" src="https://github.com/PeterHjortLauritzen/CAM/assets/8782989/685ff2a7-bfbd-404c-b4db-0bc69adc308d">
 
-
-
+```
+Region                       ref.    opt      Mean (s) 
+========================================================
+dyn_run                      9252   6366 
+   prim_advance_exp          5282   4659  (horizontal dycore)
+   prim_advec_tracers_fvm    2742   1364  (CSLAM advection)
+   prim_advec_tracers_remap   588      0   (SE advection)
+   vertical_remap             197    96   (vertical remap)
+```
 
 ## older experiments
 
