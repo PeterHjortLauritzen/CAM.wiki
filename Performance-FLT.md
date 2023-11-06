@@ -20,6 +20,54 @@ dyn_run                      9252   6366
 
 Dycore runs 30% faster. CSLAM advection 2x faster.
 
+## Modifications
+
+```
+se_nsplit = 1
+se_rsplit = 6
+se_qsplit = 1
+
+se_hypervis_subcycle = 1
+se_nu_div = 1.0E15
+se_nu = 1E15
+se_sponge_del4_nu_div_fac  = 1.0
+se_sponge_del4_nu_fac  = 1
+se_sponge_del4_lev = 3
+```
+
+and source code modifications:
+
+/glade/p/cesmdata/cseg/runs/cesm2_0/f.cam6_3_132.FLTHIST_ne30.opt.001/SourceMods/src.cam
+
+In particular in ```physics/vertical_diffusion.F90```:
+
+```
+  kvm(:,1) = 2E5_r8
+  kvm(:,2) = 1E5_r8
+  kvm(:,3) = 0.25E5_r8
+```
+
+Stability estimates for this setup:
+
+```
+Estimates for maximum stable and actual time-steps for different aspects of algorithm:
+(assume max wind is 120.00000000m/s)
+(assume max gravity wave speed is 342m/s)
+ 
+* dt_dyn        (time-stepping dycore  ; u,v,T,dM) <     356.00s     300.00s
+* dt_dyn_vis    (hyperviscosity)       ; u,v,T,dM) <     339.77s     300.00s
+* dt_tracer_se  (time-stepping tracers ; q       ) <     308.89s     300.00s
+* dt_tracer_vis (hyperviscosity tracers; q       ) <     339.77s    300.00s
+* dt_tracer_fvm (time-stepping tracers ; q       ) <    1853.31s    1800.00
+* dt_remap (vertical remap dt)    1800.00
+* dt    (del2 sponge           ; u,v,T,dM) <     650.54s    300.00s
+* dt    (del2 sponge           ; u,v,T,dM) <    1653.12s    300.00s
+* dt    (del2 sponge           ; u,v,T,dM) <    4236.65s    300.00s
+* dt    (del2 sponge           ; u,v,T,dM) <   10114.09s    300.00s
+* dt    (del2 sponge           ; u,v,T,dM) <   21734.16s    300.00s
+```
+
+
 ## older experiments
 
 ```
