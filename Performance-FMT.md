@@ -91,6 +91,8 @@ Current default namelist setting for ~80km top model (FMT):
  se_sponge_del4_lev           = 3 
  se_sponge_del4_nu_div_fac    = 5 
  se_sponge_del4_nu_fac        = 7.5 
+
+
 ```
 
 These settings are scaled for max wind of 400m/s (also used for WACCM)
