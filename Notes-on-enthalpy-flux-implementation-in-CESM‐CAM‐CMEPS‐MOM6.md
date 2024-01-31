@@ -8,7 +8,7 @@
   * HTOT_ATM_OCN: enthalpy flux + latent heat terms using ice reference state and only over ocean 
   * HTOT_OCN_OCN: enthalpy flux + latent heat terms using liquid reference state and only over ocean
 
-Code is in this branch (based on cam6_3_119 - the tag we are currently using for coupled runs):
+Code is in this branch (based on cam6_3_132 - the tag we are currently using for coupled runs):
 
 ```
 git clone https://github.com/PeterHjortLauritzen/CAM cam-h
