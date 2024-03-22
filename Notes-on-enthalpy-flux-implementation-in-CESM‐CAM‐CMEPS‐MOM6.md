@@ -135,4 +135,6 @@ Diagnostics needed:
 3. 1.+2.
 4. temperature fixer (how does it compare to current global fixer?)
 
+Move all these computations into one subroutine - all computations must be based on comprehsenive energy formula.
+
 ## test 3: move surface coupling to beginning or end of physics?
