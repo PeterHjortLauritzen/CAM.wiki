@@ -117,3 +117,22 @@ Next steps: ```hcorr``` in the coupler can no longer fix atmosphere enthalpy (si
 ```
 
 or by using Thomas's ```dme_adjust```.
+
+# Some newer implementation notes
+
+## test 1: change physics to using SE dycore energy formula (scaling in tphysac for SE/FV3 can go away, MPAS scaling changes and now FV will need scaling)
+
+## test 2: turn on enthalpy flux calculation:
+
+* Do reference run so we have baseline numbers for dme_adjust and dynamical core dissipation errors (use se_ftype=1 so no physics-dynamics coupling errors)
+
+* Accumulate enthalpy flux in current physics time-step and use that for adjustment at end of physics; T fixer for energy conservation encorporating dme_adjust; check how much the T fixer fixes column by column and global average!
+
+Diagnostics needed:
+
+1. enthalpy flux only
+2. dme_adjust only
+3. 1.+2.
+4. temperature fixer (how does it compare to current global fixer?)
+
+## test 3: move surface coupling to beginning or end of physics?
