@@ -135,6 +135,18 @@ Diagnostics needed:
 3. 1.+2.
 4. temperature fixer (how does it compare to current global fixer?)
 
+#changes made for generalized cp
+
+1. convect_deep.F90:
+```
+  ! If we added temperature tendency to pbuf, set it now.
+
+  if (ttend_dp_idx > 0) then
+     call pbuf_get_field(pbuf, ttend_dp_idx, ttend_dp)
+     ttend_dp(:state%ncol,:pver) = ptend%s(:state%ncol,:pver)/cpairv(:state%ncol,:pver)
+  end if
+```
+
 Move all these computations into one subroutine - all computations must be based on comprehsenive energy formula.
 
 ## test 3: move surface coupling to beginning or end of physics?
