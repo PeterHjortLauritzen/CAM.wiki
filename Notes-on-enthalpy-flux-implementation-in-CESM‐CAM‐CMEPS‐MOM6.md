@@ -135,18 +135,8 @@ Diagnostics needed:
 3. 1.+2.
 4. temperature fixer (how does it compare to current global fixer?)
 
-#changes made for generalized cp
+## Changing physics_update to using variable cp
 
-1. convect_deep.F90:
-```
-  ! If we added temperature tendency to pbuf, set it now.
-
-  if (ttend_dp_idx > 0) then
-     call pbuf_get_field(pbuf, ttend_dp_idx, ttend_dp)
-     ttend_dp(:state%ncol,:pver) = ptend%s(:state%ncol,:pver)/cpairv(:state%ncol,:pver)
-  end if
-```
-
-Move all these computations into one subroutine - all computations must be based on comprehsenive energy formula.
+IMPORTANT: if we use generalized cp in physics_update then we can only pass energy check if we include enthalpy flux terms (even then the budget won't be entirely closed). The temperature dependence in L(T) makes the surface term temperature dependent! Similarly parameterizations like ZM need to be reformulated for variable cp. I started doing this work (for example one will need to update cp once q has been updated and then back out %s). This is not trivial. Equattions in ZM need to be re-derived with this assumption. Similarly the energy fix in CLUBB interface layer would need to be recoded. This is too complicated to tackle right now hence we keep treating CAM physics as a unit and scale for "effectively" latent heats at the end of physics.
 
 ## test 3: move surface coupling to beginning or end of physics?
