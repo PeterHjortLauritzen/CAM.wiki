@@ -32,3 +32,5 @@ and ```prect``` (surface precip rate (m/s)) and ```preci``` (=cloud ice/snow pre
 ```
 physics/pumas/micro_mg1_0.F90
 ```
+
+What we need to do? Compute 3D source/sink of liquid and ice and check that if summed up equals ```preci``` and ```prect```.
