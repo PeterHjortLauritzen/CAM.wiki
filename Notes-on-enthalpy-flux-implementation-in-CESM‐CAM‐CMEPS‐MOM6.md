@@ -1,4 +1,38 @@
-# Implementation log
+The overall goal is to move from CAM's current energy formula to a more rigorous energy formula using variable latent heats. The rigourous total energy formula is shown on this slide:
+
+![Screenshot 2024-07-31 at 3 36 58 PM](https://github.com/user-attachments/assets/080c780b-84e7-4b88-a459-2520525ba78b)
+
+And the one used in CAM (constant latent heats and other assumptions) is:
+
+![Screenshot 2024-07-31 at 3 37 58 PM](https://github.com/user-attachments/assets/9f6c4934-916f-4998-bd9b-906871c4f337)
+
+# Some observations on magnitude of latent heat terms
+
+Plots below are from a 10 year FLT run (1995-2005)
+
+![Screenshot 2024-07-31 at 4 56 29 PM](https://github.com/user-attachments/assets/0bd318df-e69d-4e79-9062-6f6a17d2d907)
+
+
+The constant latent heat terms are much larger than the "ignored" T-dependent latent heat terms (lower left and right plots).
+
+## Net enthalpy flux
+
+
+## Rigorous implementation
+
+After much back and forth this is the simplest implementation I could come up with (both in terms of coding and science). Any form of rigorous implementation will need the following information from each parameterization that performs phase changes and in any other way changes water in the column (even mixing water between levels):
+
+- water changes due to phase changes
+- water changes the leave the grid box due to falling precipitation and evaporation
+- temperature at which phase changes occur + temperature of falling precipitation
+- schemes that mix water species need to use variable latent heat formulas 
+- all the things I have not thought off …
+
+Also, schemes that use energy fixer need to use new energy formula (e.g. clubb_intr.F90, gravity waves?, …)
+
+
+
+# Implementation log - outdated (but maybe useful)
 
 * Jim merged Thomas Toniazzo's CMEPS code into his branch: https://github.com/jedwards4b/CMEPS/pull/2/files
 * Note: This file ```SourceMods/src.drv/esmFldsExchange_cesm_mod.F90``` is still missing - Jim reviewing with Mariana
