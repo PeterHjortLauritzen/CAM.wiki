@@ -15,9 +15,6 @@ Plots below are from a 10 year FLT run (1995-2005)
 
 The constant latent heat terms are much larger than the "ignored" T-dependent latent heat terms (lower left and right plots).
 
-## Net enthalpy flux
-
-
 ## Rigorous implementation
 
 After much back and forth this is the simplest implementation I could come up with (both in terms of coding and science). Any form of rigorous implementation will need the following information from each parameterization that performs phase changes and in any other way changes water in the column (even mixing water between levels):
@@ -29,6 +26,34 @@ After much back and forth this is the simplest implementation I could come up wi
 - all the things I have not thought off …
 
 Also, schemes that use energy fixer need to use new energy formula (e.g. clubb_intr.F90, gravity waves?, …)
+
+## As simple as possible implementation
+
+The adjustments are done after CAM physics and using the full (dycore) total energy formula. Infrastructure has been put in to compute water fluxes and associated enthalpy fluxes after ```tphys_bc``` (in ```src/control/camsrfexch.F90```) and after ```tphys_ac``` using physics buffers.
+
+Algorithm:
+
+* After CAM physics scale temperature tendencies for consistency with the dycore:
+
+![Screenshot 2024-07-31 at 5 12 23 PM](https://github.com/user-attachments/assets/d32e600b-89aa-4cb6-b97a-0271ca54c868)
+
+* Compute total energy after physics using dycore energy formula:
+
+![Screenshot 2024-07-31 at 5 16 16 PM](https://github.com/user-attachments/assets/be14f9de-f3c3-4722-a12e-7859ce638ee3)
+
+* Do dry-mass adjustment
+
+![Screenshot 2024-07-31 at 5 16 50 PM](https://github.com/user-attachments/assets/4ef04674-f3a9-405d-82f3-dc69902a184e)
+
+* Update cp
+
+![Screenshot 2024-07-31 at 5 17 25 PM](https://github.com/user-attachments/assets/fb4b5d76-b12d-49e1-b77d-a3ba22cc6f24)
+
+If CAM physics had internally been using variable latent heats then the total energy budget would have been closed in each physics column. However, the budget is not closed:
+
+
+![Screenshot 2024-07-31 at 5 20 05 PM](https://github.com/user-attachments/assets/0d1f23ed-64e6-4ceb-a1ad-9ead8719e166)
+
 
 
 
