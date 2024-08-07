@@ -19,10 +19,10 @@ The constant latent heat terms are much larger than the "ignored" T-dependent la
 
 After much back and forth this is the simplest implementation I could come up with (both in terms of coding and science). Any form of rigorous implementation will need the following information from each parameterization that performs phase changes and in any other way changes water in the column (even mixing water between levels):
 
-- water changes due to phase changes
-- water changes the leave the grid box due to falling precipitation and evaporation
+- water changes due to phase changes that do not leave the grid-box
+- water changes that leave the grid box due to falling precipitation and evaporation
 - temperature at which phase changes occur + temperature of falling precipitation
-- schemes that mix water species need to use variable latent heat formulas 
+- schemes that mix water species need to use variable latent heat formulas for energy conservation
 - all the things I have not thought off …
 
 Also, schemes that use energy fixer need to use new energy formula (e.g. clubb_intr.F90, gravity waves?, …)
@@ -41,13 +41,32 @@ Algorithm:
 
 ![Screenshot 2024-07-31 at 5 16 16 PM](https://github.com/user-attachments/assets/be14f9de-f3c3-4722-a12e-7859ce638ee3)
 
+at this point the total energy budget is closed (assuming that pressure is constant) as shown in the Figure below:
+
+![Screenshot 2024-08-07 at 1 57 28 PM](https://github.com/user-attachments/assets/dd6fff5e-0e51-4f14-9746-971ff42ba1bc)
+
+
+
 * Do dry-mass adjustment
 
 ![Screenshot 2024-07-31 at 5 16 50 PM](https://github.com/user-attachments/assets/4ef04674-f3a9-405d-82f3-dc69902a184e)
 
+Associated total energy tendency in each column (10 year average)
+
+![Screenshot 2024-08-07 at 1 58 43 PM](https://github.com/user-attachments/assets/f6428ada-ef4f-408c-937b-fadab6f08d62)
+
+
 * Update cp
 
 ![Screenshot 2024-07-31 at 5 17 25 PM](https://github.com/user-attachments/assets/fb4b5d76-b12d-49e1-b77d-a3ba22cc6f24)
+
+Associated total energy tendency in each column (10 year average)
+
+![Screenshot 2024-08-07 at 1 59 40 PM](https://github.com/user-attachments/assets/0dc7273a-d6ea-4674-8639-49739530fdb8)
+
+Enthalpy flux is:
+
+
 
 If CAM physics had internally been using variable latent heats then the total energy budget would have been closed in each physics column. However, the budget is not closed:
 
