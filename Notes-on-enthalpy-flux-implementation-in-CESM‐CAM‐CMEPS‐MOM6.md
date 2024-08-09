@@ -64,15 +64,120 @@ Associated total energy tendency in each column (10 year average)
 
 ![Screenshot 2024-08-07 at 1 59 40 PM](https://github.com/user-attachments/assets/0dc7273a-d6ea-4674-8639-49739530fdb8)
 
-Enthalpy flux is:
+The mis-match in the energy budget at this point (dE/dt dme adjust + dE/dt cp update):
+
+![Screenshot 2024-08-09 at 2 03 51 PM](https://github.com/user-attachments/assets/7623acce-6c7c-4c86-b72c-8f7677d5e10f)
+
+We will return to this imbalance in a moment.
+
+Enthalpy fluxes (using SST for evaporation enthalpy flux and lowest atmosphere model level temperature for precipitation enthalpy fluxes) are:
+
+![Screenshot 2024-08-09 at 2 05 42 PM](https://github.com/user-attachments/assets/64903a7d-2895-4eaf-a997-0c9a4039d820)
+
+(a) Enthalpy flux from ZM
+(b) Enthalpy flux from CLUBB-PUMAS
+(c) Enthakpy flux evaporation
+(d) Net enthalpy flux
+
+Observation: if we subtracts the total enthalpy flux from the "end of physics adjustments" then the energy budget is close to balanced in areas where evaporation dominates:
+
+![Screenshot 2024-08-09 at 2 20 14 PM](https://github.com/user-attachments/assets/9a0d38ce-8093-424e-a118-0163d65acf34)
+
+E.g. off the West coat of South America and South Africa.
+
+However, over areas of heavy precipitation the energy budget is far from balanced.
+
+Why?
+
+* For evaporation the water vapor is added to lowest model levels and therefore the dme_adjust + cpdycore change closely matches the enthalpy flux.
+* For precipitation it is much more complicated:
+    - The temperature at which precipitation was formed is different than the lowest model level (we will show later that this effect is on the order of 3-4 W/m^2)
+    - Precipitation in the paraterization may convert water vapor to falling precipitation so dme_adjust only sees a change in water vapor whereas the enthalpy flux sees a flux of liquid or snow with very different heat capacities. Hence the is a missing heating the model associated with performing phase changes leading to falling precipitation under variable latent heat assumptions.
+
+Fixer algorithm
+
+In the following we ignore kinetic energy and the "PHIS" energy terms (they are very small compare to the enthalpy terms).
+
+We attempt to fix this by adding heating in the column to balance the residual between the precipitation enthalpy flux and the "end of physics adjustments" shown in Figure (c) above. For that, we need to estimate where in the column precipitation is formed and how much is formed.
+
+We split our fix into tphys_bc and tphys_ac:
+
+* tphys_bc (ZM): for ZM we use rain production
+
+![Screenshot 2024-08-09 at 2 33 57 PM](https://github.com/user-attachments/assets/f5966149-7423-464a-8620-0bca861001d7)
+
+* tphys_ac (CLUBB+PUMAS): we use cloud ice tendency from PUMAS and liquid water tendency from CLUBB
+
+![Screenshot 2024-08-09 at 2 35 11 PM](https://github.com/user-attachments/assets/ee3d36d5-f272-4ece-a5d6-f943ebd40a73)
+
+I also conducted experiments just using total heating from ZM and PUMAS and the F-case results were very similar:
+
+![Screenshot 2024-08-09 at 2 36 11 PM](https://github.com/user-attachments/assets/0b269ea9-69b1-4c91-99a8-754bf136958b)
+
+https://webext.cgd.ucar.edu/FLTHIST/enthalpy/cam_enth_simple_ocnfrc_fix2/
+
+Whatever the distribution function is we do the following: Compute the mass of precipitation production from tphys_bc and tphys_ac:
+
+![Screenshot 2024-08-09 at 2 39 02 PM](https://github.com/user-attachments/assets/27deab3d-6ace-4056-bd4c-26a533763393)
+
+And thereafter we normalize the precipitation mass fluxes in each column:
+
+![Screenshot 2024-08-09 at 2 40 20 PM](https://github.com/user-attachments/assets/89aea5b9-9260-44d5-b1eb-5e77bcdc3fb1)
+
+We then compute the fraction of enthalpy precipitation flux from tphys_bc and tphys_ac:
+
+![Screenshot 2024-08-09 at 2 42 50 PM](https://github.com/user-attachments/assets/a3767f43-349d-4774-af98-75c742fe0e12)
+
+And the we distribute the residual enthalpy flux as heating in the column according to our weightening functions:
 
 
+![Screenshot 2024-08-09 at 2 43 56 PM](https://github.com/user-attachments/assets/2f5f220a-9fec-4fa3-80e1-ae824e6a3dcd)
 
-If CAM physics had internally been using variable latent heats then the total energy budget would have been closed in each physics column. However, the budget is not closed:
+The residual enthalpy flux is
 
+![Screenshot 2024-08-09 at 2 47 07 PM](https://github.com/user-attachments/assets/08ae44e0-a973-4dc7-a550-e4411147b96f)
 
-![Screenshot 2024-07-31 at 5 20 05 PM](https://github.com/user-attachments/assets/0d1f23ed-64e6-4ceb-a1ad-9ead8719e166)
+shown in Figure (c) above.
 
+In plots below the enthalpy flux in tphys_bc and tphys_ac are shown as a reference in (a) and (b) respectively and below the enthalpy flux fix:
+
+![Screenshot 2024-08-09 at 2 53 44 PM](https://github.com/user-attachments/assets/a8e483f2-ce39-4531-a0ed-c0c41b341b95)
+
+And here is the residual that we are compensating for: (total enthalpy flux minus dEdt dme and dEdt cpdycore update) as well as the imbalance after applying the enthalpy heating fix (right plot):
+
+![Screenshot 2024-08-09 at 2 58 56 PM](https://github.com/user-attachments/assets/898256aa-8615-4050-95ef-af448591afb0)
+
+This leaves a rather small imbalance to fix by the global energy fixer.
+
+BUT ... only the ocean will see this fluxes to we need to fix enthalpy fluxes with the global fixer in which case the imbalance is ~7 W/m^2 (plot shows the energy being fixed by the global energy fixer):
+
+![Screenshot 2024-08-09 at 3 05 10 PM](https://github.com/user-attachments/assets/e431b307-54c3-4744-815f-d0757cb46f9f)
+
+We have run a series of 10 year FLTHIST simulations 1995-2005 and ADF diagnostics can be found here:
+
+https://webext.cgd.ucar.edu/FLTHIST/enthalpy/
+
+![Screenshot 2024-08-09 at 3 07 32 PM](https://github.com/user-attachments/assets/4fc6653c-fe34-4252-92df-1e03bf72e0c6)
+
+The baseline run is [cam6_4_015/](https://webext.cgd.ucar.edu/FLTHIST/enthalpy/cam6_4_015/)
+
+and the enthaly run (where we assume all surface components can receive enthalpy flux prescribed by the atmosphere is [cam_enth_simple/](https://webext.cgd.ucar.edu/FLTHIST/enthalpy/cam_enth_simple/)
+
+In all other runs we assume only the ocean can assume enthalpy fluxes using the suffix ```ocnfrc```:
+
+[cam_enth_simple_ocnfrc/](https://webext.cgd.ucar.edu/FLTHIST/enthalpy/cam_enth_simple_ocnfrc/)
+
+We then performed a series of experiemnts varying various tuning parameters but none of them seem to remove the large precipitation biases!
+
+In short, adding the enthalpy fix heating has large effects on the circulation. The precipitation changes are large:
+
+Baseline precipitation bias:
+
+![Screenshot 2024-08-09 at 3 11 42 PM](https://github.com/user-attachments/assets/fe8ca2c1-15ed-4fdc-84f2-dd7d4a888f73)
+
+Enthalpy flux run precip biases (compared to OBS):
+
+![Screenshot 2024-08-09 at 3 12 39 PM](https://github.com/user-attachments/assets/1f439af2-fea9-494d-853a-834fa436a0e2)
 
 
 
