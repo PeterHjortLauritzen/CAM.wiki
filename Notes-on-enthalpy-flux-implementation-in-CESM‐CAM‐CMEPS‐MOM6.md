@@ -149,7 +149,7 @@ And here is the residual that we are compensating for: (total enthalpy flux minu
 
 This leaves a rather small imbalance to fix by the global energy fixer.
 
-BUT ... only the ocean will see this fluxes to we need to fix enthalpy fluxes with the global fixer in which case the imbalance is ~7 W/m^2 (plot shows the energy being fixed by the global energy fixer):
+BUT ... only the ocean will see the enthalpyt fluxes so we need to fix enthalpy fluxes over land etc. with the global fixer in which case the imbalance is ~7 W/m^2 (plot shows the energy being fixed by the global energy fixer):
 
 ![Screenshot 2024-08-09 at 3 05 10 PM](https://github.com/user-attachments/assets/e431b307-54c3-4744-815f-d0757cb46f9f)
 
