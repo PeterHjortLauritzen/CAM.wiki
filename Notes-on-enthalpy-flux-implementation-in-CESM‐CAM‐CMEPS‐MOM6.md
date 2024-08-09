@@ -92,11 +92,11 @@ Why?
 * For evaporation the water vapor is added to lowest model levels and therefore the dme_adjust + cpdycore change closely matches the enthalpy flux.
 * For precipitation it is much more complicated:
     - The temperature at which precipitation was formed is different than the lowest model level (we will show later that this effect is on the order of 3-4 W/m^2)
-    - Precipitation in the parameterization may convert water vapor to falling precipitation so dme_adjust only sees a change in water vapor whereas the enthalpy flux sees a flux of liquid or snow with very different heat capacities. Hence the is a missing heating the model associated with performing phase changes leading to falling precipitation under variable latent heat assumptions.
+    - Precipitation in the parameterization may convert water vapor to falling precipitation so dme_adjust only sees a change in water vapor whereas the enthalpy flux sees a flux of liquid or snow with very different heat capacities. Hence there is a missing heating in the column associated with performing phase changes leading to falling precipitation under variable latent heat assumptions.
 
 Fixer algorithm
 
-In the following we ignore kinetic energy and the "PHIS" energy terms (they are very small compare to the enthalpy terms).
+In the following we ignore kinetic energy and the "PHIS" energy terms (they are very small compared to the enthalpy terms).
 
 We attempt to fix this by adding heating in the column to balance the residual between the precipitation enthalpy flux and the "end of physics adjustments" shown in Figure (c) above. For that, we need to estimate where in the column precipitation is formed and how much is formed.
 
@@ -128,7 +128,7 @@ We then compute the fraction of enthalpy precipitation flux from tphys_bc and tp
 
 ![Screenshot 2024-08-09 at 2 42 50 PM](https://github.com/user-attachments/assets/a3767f43-349d-4774-af98-75c742fe0e12)
 
-And the we distribute the residual enthalpy flux as heating in the column according to our weightening functions:
+And then we distribute the residual enthalpy flux as heating in the column according to our weightening functions:
 
 
 ![Screenshot 2024-08-09 at 2 43 56 PM](https://github.com/user-attachments/assets/2f5f220a-9fec-4fa3-80e1-ae824e6a3dcd)
@@ -163,15 +163,15 @@ The baseline run is [cam6_4_015/](https://webext.cgd.ucar.edu/FLTHIST/enthalpy/c
 
 and the enthaly run (where we assume all surface components can receive enthalpy flux prescribed by the atmosphere is [cam_enth_simple/](https://webext.cgd.ucar.edu/FLTHIST/enthalpy/cam_enth_simple/)
 
-In all other runs we assume only the ocean can assume enthalpy fluxes using the suffix ```ocnfrc```:
+In all other runs we assume only the ocean can receive enthalpy fluxes using the suffix ```ocnfrc```:
 
 [cam_enth_simple_ocnfrc/](https://webext.cgd.ucar.edu/FLTHIST/enthalpy/cam_enth_simple_ocnfrc/)
 
-We then performed a series of experiemnts varying various tuning parameters but none of them seem to remove the large precipitation biases!
+We then performed a series of experiments varying various tuning parameters but none of them seem to remove the large precipitation biases!
 
-In short, adding the enthalpy fix heating has large effects on the circulation. The precipitation changes are large:
+In short, adding the enthalpy fix heating has a large effect on the circulation. The precipitation changes are large:
 
-Baseline precipitation bias:
+Baseline precipitation bias against OBS:
 
 ![Screenshot 2024-08-09 at 3 11 42 PM](https://github.com/user-attachments/assets/fe8ca2c1-15ed-4fdc-84f2-dd7d4a888f73)
 
