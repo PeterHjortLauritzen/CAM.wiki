@@ -92,7 +92,7 @@ Why?
 * For evaporation the water vapor is added to lowest model levels and therefore the dme_adjust + cpdycore change closely matches the enthalpy flux.
 * For precipitation it is much more complicated:
     - The temperature at which precipitation was formed is different than the lowest model level (we will show later that this effect is on the order of 3-4 W/m^2)
-    - Precipitation in the paraterization may convert water vapor to falling precipitation so dme_adjust only sees a change in water vapor whereas the enthalpy flux sees a flux of liquid or snow with very different heat capacities. Hence the is a missing heating the model associated with performing phase changes leading to falling precipitation under variable latent heat assumptions.
+    - Precipitation in the parameterization may convert water vapor to falling precipitation so dme_adjust only sees a change in water vapor whereas the enthalpy flux sees a flux of liquid or snow with very different heat capacities. Hence the is a missing heating the model associated with performing phase changes leading to falling precipitation under variable latent heat assumptions.
 
 Fixer algorithm
 
