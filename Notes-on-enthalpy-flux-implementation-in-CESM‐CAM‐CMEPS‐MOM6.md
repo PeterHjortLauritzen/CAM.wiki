@@ -79,7 +79,7 @@ Enthalpy fluxes (using SST for evaporation enthalpy flux and lowest atmosphere m
 (c) Enthakpy flux evaporation
 (d) Net enthalpy flux
 
-Observation: if we subtracts the total enthalpy flux from the "end of physics adjustments" then the energy budget is close to balanced in areas where evaporation dominates:
+Observation: if we subtract the total enthalpy flux from the "end of physics adjustments" then the energy budget is close to balanced in areas where evaporation dominates:
 
 ![Screenshot 2024-08-09 at 2 20 14 PM](https://github.com/user-attachments/assets/9a0d38ce-8093-424e-a118-0163d65acf34)
 
