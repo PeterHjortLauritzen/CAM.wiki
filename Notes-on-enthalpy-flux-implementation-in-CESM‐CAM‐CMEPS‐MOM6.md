@@ -1,3 +1,5 @@
+git checkout enthalpy_revision_19sep2024
+
 The overall goal is to move from CAM's current energy formula to a more rigorous energy formula using variable latent heats. The rigourous total energy formula is shown on this slide:
 
 ![Screenshot 2024-07-31 at 3 36 58 PM](https://github.com/user-attachments/assets/080c780b-84e7-4b88-a459-2520525ba78b)
