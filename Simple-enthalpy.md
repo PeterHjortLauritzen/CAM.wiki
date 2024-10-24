@@ -1,3 +1,14 @@
+# Debugging coupler code
+
+A run was performed where all coupling time-steps were 1800s so everything is in sync (no averaging of fluxes). By comparing the ```atmlmp_Faxa_X``` where ```X= hsnow, hrain and hevap```  fields with the corresponding variables in CAM (````hsnow_liq_ref```, ```hrain_liq_ref```, ```hevap_liq_ref```) we found that the CAM fields are offset by one, i.e. coupler time stamp ```0001-01-04-00000``` is the same as CAM field ```0001-01-04-001800```:
+
+![Screenshot 2024-10-24 at 11 33 32 AM](https://github.com/user-attachments/assets/42d2cc5e-5a2a-4621-ae14-f98cfbebb466)
+![Screenshot 2024-10-24 at 11 34 13 AM](https://github.com/user-attachments/assets/a7b6cebd-a08c-4865-a8e5-4713554f5805)
+
+## Comparing fluxes in CAM with MOM6
+
+The enthalpy fluxes from CAM `(```hsnow_liq_ref```, ```hrain_liq_ref```, ```hevap_liq_ref```) are multiplied by ```OCNFRAC``` and the area to compute means (to compare to MOM6) are multiplied by ```OCNFRAC+ICEFRAC```. Explain?
+
 # ```enthalpy_flux_method = 1```
 
 MOM6 enthalpy flux computations done in CAM using liquid reference state.
