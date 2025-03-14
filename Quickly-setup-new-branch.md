@@ -1,4 +1,4 @@
-Use this script:
+Execute this script from where you want the new directory of branch to live
 
 ```
 #!/bin/bash
