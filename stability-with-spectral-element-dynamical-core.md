@@ -6,6 +6,8 @@ Running rough PHIS with Beljars mod. ```se_nsplit=3``` was unstable. Running wit
 
 For ```se_statefreq=36``` and ```se_nsplit=5``` min/max winds are clearly too large:
 
+![Screenshot 2025-05-14 at 3 25 05 PM](https://github.com/user-attachments/assets/167bcb72-7195-4bce-a38e-608fbf28ac68)
+
 
 
 # Turning on Holtzlag-Boville where CLUBB is not active
