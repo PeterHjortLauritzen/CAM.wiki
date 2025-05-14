@@ -2,7 +2,11 @@ Welcome to the CAM wiki!
 
 # A fresh look at stability in WACCM 2 degree
 
-Running 
+Running rough PHIS with Beljars mod. ```se_nsplit=3``` was unstable. Running with ```se_nsplit=5``` to spin-up initial condition file.
+
+For ```se_statefreq=36``` and ```se_nsplit=5``` min/max winds are clearly too large:
+
+
 
 # Turning on Holtzlag-Boville where CLUBB is not active
 
