@@ -12,7 +12,13 @@ For ```se_statefreq=36```, ```se_nu_div = 0.81E16``` and ```se_nsplit=3``` min/m
 
 ![Screenshot 2025-05-14 at 3 29 30 PM](https://github.com/user-attachments/assets/babc5d54-301c-4210-9741-62b0b634a55e)
 
-Run C is vertical diffusion in physics
+For ```se_statefreq=36```, ```se_nsplit=3``` and vertical diffusion in physcs scaled by 0.1; min/max winds:
+
+
+
+
+
+
 
 # Turning on Holtzlag-Boville where CLUBB is not active
 
