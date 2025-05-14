@@ -17,7 +17,9 @@ For ```se_statefreq=36```, ```se_nsplit=3``` and vertical diffusion in physcs sc
 ![Screenshot 2025-05-14 at 3 57 22 PM](https://github.com/user-attachments/assets/f24df103-f991-4c2f-9648-79b2c89a96ca)
 
 
-Clearly vertical diffusion helps [candidate for long run]
+Clearly vertical diffusion helps [candidate for long run] (this is run C)
+
+Run B is same as run C but se_nu_div reduced.
 
 
 
