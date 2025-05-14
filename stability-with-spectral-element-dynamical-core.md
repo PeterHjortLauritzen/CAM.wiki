@@ -8,7 +8,7 @@ For ```se_statefreq=36``` and ```se_nsplit=5``` min/max winds are clearly too la
 
 ![Screenshot 2025-05-14 at 3 25 05 PM](https://github.com/user-attachments/assets/167bcb72-7195-4bce-a38e-608fbf28ac68)
 
-For ```se_statefreq=36``` and ```se_nsplit=3``` min/max winds - model blow-up fast (3.25 days):
+For ```se_statefreq=36```, ```se_nu_div = 0.81E16``` and ```se_nsplit=3``` min/max winds - model blow-up fast (3.25 days):
 
 ![Screenshot 2025-05-14 at 3 29 30 PM](https://github.com/user-attachments/assets/babc5d54-301c-4210-9741-62b0b634a55e)
 
