@@ -14,7 +14,8 @@ For ```se_statefreq=36```, ```se_nu_div = 0.81E16``` and ```se_nsplit=3``` min/m
 
 For ```se_statefreq=36```, ```se_nsplit=3``` and vertical diffusion in physcs scaled by 0.1; min/max winds:
 
-![Screenshot 2025-05-14 at 3 48 55 PM](https://github.com/user-attachments/assets/de1b1887-7ddb-43bf-8121-760eb5808b11)
+![Screenshot 2025-05-14 at 3 57 22 PM](https://github.com/user-attachments/assets/f24df103-f991-4c2f-9648-79b2c89a96ca)
+
 
 Clearly vertical diffusion helps [candidate for long run]
 
