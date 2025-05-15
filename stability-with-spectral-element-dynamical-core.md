@@ -2,27 +2,13 @@ Welcome to the CAM wiki!
 
 # A fresh look at stability in WACCM 2 degree
 
-Running rough PHIS with Beljars mod. ```se_nsplit=3``` was unstable. Running with ```se_nsplit=5``` to spin-up initial condition file.
+Running rough PHIS with Beljars mod. ```se_nsplit=3``` was unstable. 
 
-For ```se_statefreq=36``` and ```se_nsplit=5``` min/max winds are clearly too large:
+Plot below show min/max winds in level 1 as a function of time ```se_statefreq=36```:
 
-![Screenshot 2025-05-14 at 3 25 05 PM](https://github.com/user-attachments/assets/167bcb72-7195-4bce-a38e-608fbf28ac68)
+<img width="1784" alt="Screenshot 2025-05-15 at 1 18 37 PM" src="https://github.com/user-attachments/assets/4d8234c3-3ab9-46a7-991b-59f46ebc8751" />
 
-For ```se_statefreq=36```, ```se_nu_div = 0.81E16``` and ```se_nsplit=3``` min/max winds - model blow-up fast (3.25 days):
-
-![Screenshot 2025-05-14 at 3 29 30 PM](https://github.com/user-attachments/assets/babc5d54-301c-4210-9741-62b0b634a55e)
-
-For ```se_statefreq=36```, ```se_nsplit=3``` and vertical diffusion in physcs scaled by 0.1; min/max winds:
-
-![Screenshot 2025-05-14 at 3 57 22 PM](https://github.com/user-attachments/assets/f24df103-f991-4c2f-9648-79b2c89a96ca)
-
-
-Clearly vertical diffusion helps [candidate for long run] (this is run C)
-
-Run B is same as run C but se_nu_div reduced.
-
-
-
+Analysis: In the ```se_nsplit=5``` run the winds are large and there is no evidence of them slowing down. Any run with vertical diffusion in physics slow down the winds significantly. ```0.01*kvm```` seems to not be enough diffusion but ```0.05*kvm``` seems to be enought to control winds in level 1.
 
 # Turning on Holtzlag-Boville where CLUBB is not active
 
