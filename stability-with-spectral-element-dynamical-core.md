@@ -2,6 +2,8 @@ Welcome to the CAM wiki!
 
 # A fresh look at stability in WACCM 2 degree
 
+## Sponge diffusion on u and v
+
 Running rough PHIS with Beljars mod. ```se_nsplit=3``` was unstable. 
 
 Plot below show min/max winds in level 1 as a function of time ```se_statefreq=36```:
@@ -18,7 +20,13 @@ Seems like ```0.1*kvm``` is OK!
 
 **CONLCUSION: turn on vertical sponge diffusion with a factor of 0.1 or 0.05**
 
+## Sponge diffusion on u,v and T
 
+Same as Figure above but for T
+
+<img width="1844" alt="Screenshot 2025-05-15 at 1 30 11 PM" src="https://github.com/user-attachments/assets/d49ef2c7-a6ef-4792-a0f8-3cf66591b9c7" />
+
+Vertical diffusion on T (green line) seems to strongly change the temperature ... not sure this is a good idea! Also, I think there is heating from diffusion on u,v!
 
 # Turning on Holtzlag-Boville where CLUBB is not active
 
