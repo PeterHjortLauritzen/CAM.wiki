@@ -47,6 +47,8 @@ se_sponge_del4_nu_fac = 1.0
 se_sponge_del4_nu_div_fac = 2.5
 ```
 
+Note that ```se_sponge_del4_lev  = 0``` is unstable
+
 # Turning on Holtzlag-Boville where CLUBB is not active
 
 ## Effects on FLTHIST_v0c simulations
