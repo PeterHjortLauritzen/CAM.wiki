@@ -49,6 +49,11 @@ se_sponge_del4_nu_div_fac = 2.5
 
 Note that ```se_sponge_del4_lev  = 0``` is unstable
 
+Here same as above but added equivalent run with 0.1*kvm:
+
+<img width="1499" alt="Screenshot 2025-05-15 at 2 39 06 PM" src="https://github.com/user-attachments/assets/5927fbe9-a16f-4533-bdc3-1bca663f6b67" />
+
+
 Doing long run with ```0.1*kvm``` and 
 
 ```
