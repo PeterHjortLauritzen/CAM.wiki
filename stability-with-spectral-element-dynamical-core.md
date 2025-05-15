@@ -53,6 +53,7 @@ Here same as above but added equivalent run with 0.1*kvm:
 
 <img width="1499" alt="Screenshot 2025-05-15 at 2 39 06 PM" src="https://github.com/user-attachments/assets/5927fbe9-a16f-4533-bdc3-1bca663f6b67" />
 
+Not really a large difference between 0.05 and 0.1 times kvm!
 
 Doing long run with ```0.1*kvm``` and 
 
