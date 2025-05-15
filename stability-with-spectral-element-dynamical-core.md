@@ -28,6 +28,25 @@ Same as Figure above but for T
 
 Vertical diffusion on T (green line) seems to strongly change the temperature ... not sure this is a good idea! Also, I think there is heating from diffusion on u,v!
 
+## Reducing div4 sponge
+
+<img width="1824" alt="Screenshot 2025-05-15 at 2 06 29 PM" src="https://github.com/user-attachments/assets/313c1e12-b1da-4bb0-b02e-e29d37e2c2a3" />
+
+Same as Figure above put added (yellow) divA configuration:
+
+```
+se_nsplit = 3
+se_nu_div = 0.81E16
+
+!  sponge_del4_nu_fac     =  0.50E+01
+!  sponge_del4_nu_div_fac =  0.10E+02
+!  sponge_del4_lev        = 20
+
+se_sponge_del4_lev  = 10
+se_sponge_del4_nu_fac = 1.0
+se_sponge_del4_nu_div_fac = 2.5
+```
+
 # Turning on Holtzlag-Boville where CLUBB is not active
 
 ## Effects on FLTHIST_v0c simulations
