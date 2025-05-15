@@ -10,6 +10,12 @@ Plot below show min/max winds in level 1 as a function of time ```se_statefreq=3
 
 Analysis: In the ```se_nsplit=5``` run the winds are large and there is no evidence of them slowing down. Any run with vertical diffusion in physics slow down the winds significantly. ```0.01*kvm```` seems to not be enough diffusion but ```0.05*kvm``` seems to be enought to control winds in level 1.
 
+Mijeongs analysis:
+
+<img width="1126" alt="Screenshot 2025-05-15 at 1 22 06 PM" src="https://github.com/user-attachments/assets/02a9208c-c6c7-495e-af79-b28f5b51e46a" />
+
+Seems like ```0.1*kvm``` is OK! 
+
 # Turning on Holtzlag-Boville where CLUBB is not active
 
 ## Effects on FLTHIST_v0c simulations
