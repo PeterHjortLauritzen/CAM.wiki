@@ -16,6 +16,10 @@ Mijeongs analysis:
 
 Seems like ```0.1*kvm``` is OK! 
 
+**CONLCUSION: turn on vertical sponge diffusion with a factor of 0.1 or 0.05**
+
+
+
 # Turning on Holtzlag-Boville where CLUBB is not active
 
 ## Effects on FLTHIST_v0c simulations
