@@ -32,7 +32,7 @@ Vertical diffusion on T (green line) seems to strongly change the temperature ..
 
 <img width="1824" alt="Screenshot 2025-05-15 at 2 06 29 PM" src="https://github.com/user-attachments/assets/313c1e12-b1da-4bb0-b02e-e29d37e2c2a3" />
 
-Same as Figure above put added (yellow) divA configuration:
+Same as Figure above but added (yellow) divA configuration:
 
 ```
 se_nsplit = 3
@@ -48,6 +48,16 @@ se_sponge_del4_nu_div_fac = 2.5
 ```
 
 Note that ```se_sponge_del4_lev  = 0``` is unstable
+
+Doing long run with ```0.1*kvm``` and 
+
+```
+se_sponge_del4_lev  = 10
+se_sponge_del4_nu_fac = 1.0
+se_sponge_del4_nu_div_fac = 2.5
+```
+
+in ```_B``` directory.
 
 # Turning on Holtzlag-Boville where CLUBB is not active
 
