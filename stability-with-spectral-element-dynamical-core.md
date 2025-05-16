@@ -1,5 +1,9 @@
 Welcome to the CAM wiki!
 
+# MT - scalig back del4
+
+Model unstable with nu_div=1E15 but when adding 0.05*kvm sponge in physics them stable. Now trying to reduce nu_T=0.5E15.
+
 # A fresh look at stability in WACCM 2 degree
 
 ## Sponge diffusion on u and v
