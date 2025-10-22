@@ -26,4 +26,6 @@ Same plot but for MTt4s:
 
 <img width="1554" height="685" alt="Screenshot 2025-10-22 at 2 54 54 PM" src="https://github.com/user-attachments/assets/6188d062-0e80-42b7-94ae-d84a2f2af3e6" />
 
+With approximately 3x more tracers the timing seems reasonabel (fvm_reconstruction_mod timing goes from ~2s to about ~8s).
+
 
