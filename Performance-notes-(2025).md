@@ -1,14 +1,61 @@
 # Testing on 5400 cores (exactly 1 element per core)
 
-Code specifiers:
+## Code specifiers:
 
-- baseline: cam_development out-of-the-box
-- OptDennis: John Dennis's optimizations in fvm_reconstruction_mod.F90
+- **baseline**: cam_development out-of-the-box
+- **OptDennis**: John Dennis's optimizations in fvm_reconstruction_mod.F90
+- **OptDennisOptSF**: OptDennis plus loop reordering in subroutine swept_flux in  '''fvm_consistent_se_cslam.F90''':
 
-Compsets used:
+  Change:
+
+```fortran
+  do itr=1,ntrac
+     do iw=1,irecons_tracer_actual
+       flux_tracer(itr) = flux_tracer(itr)+weights(iw,iarea)*ctracer(iw,ii,jj,itr)
+  end do
+  ...
+```
+
+  to 
+
+```fortran
+  do iw=1,irecons_tracer_actual
+     w = weights(iw,iarea)
+     do itr=1,ntrac
+       flux_tracer(itr) = flux_tracer(itr)+w*ctracer(iw,ii,jj,itr)
+     end do
+  ...
+```
+
+- **OptDennisOptSFOptReconLau**: OptDennisOptSF plus subroutine slope_limiter rewrite
+
+## Compsets used:
 
 - MTso: 93 levels, 41 tracers (specified oxidants)
 - MTt4s: 93 levels, 139 tracers (full chemistry)
+
+## Optimizations with MTt4s compset; PEs=5400
+
+Performance against baseline with different levels of optimization code:
+
+<img width="1587" height="508" alt="Screenshot 2025-10-23 at 10 54 59 AM" src="https://github.com/user-attachments/assets/a89e67bb-f498-44d6-ab90-cb78770fa3a0" />
+
+Observations:
+
+- ***dyn_run*** Significant ~18% speed-up of entire dycore
+- ***prim_advance_mod, advance_hypervis, compute_and_apply_rhs*** No code changes but significant speed-up regardless
+- ***fvm_reconstruction_mod*** OptDennis does not significant speed up this code but dycore runs faster!
+- ***fvm_reconstruction_mod*** OptDennisOptSFOptReconLau (the optimzations in slope_limiter) speeds-up fvm_reconsutrction_mod by ~12%
+- Note that the load-imbalances are reduced with the optimizations!
+
+## Optimizations with MTso compset; PEs=5400
+
+<img width="1843" height="582" alt="Screenshot 2025-10-23 at 11 23 02 AM" src="https://github.com/user-attachments/assets/6fa1ad91-caa2-42b1-a48e-3f59e26d035a" />
+
+Observations:
+
+- ***OptDennis*** is a clear win with ~3% speed-up of the dycore and no improvement or slight degradation with the other optimizations.
+
 
 ## Profile barrier effects on optimized code performance comparison
 
