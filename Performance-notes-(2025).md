@@ -28,7 +28,8 @@
 ```
 
 - **OptDennisOptSFOptReconLau**: OptDennisOptSF plus subroutine slope_limiter rewrites
-
+- **OptDennisOptSFOptReconLau_hyper1**: OptDennisOptSFOptReconLau plus reduced divergence damping and therefore less subcycling of hyperviscosity (se_hypervis_subcycle reduced to 1 from 3)
+ 
 ## Compsets used:
 
 - MTso: 93 levels, 41 tracers (specified oxidants)
