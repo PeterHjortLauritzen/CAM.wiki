@@ -73,7 +73,10 @@ Here are performance results:
 
 <img width="1526" height="693" alt="Screenshot 2025-10-23 at 1 08 47 PM" src="https://github.com/user-attachments/assets/2a8a1b24-4c6c-4b85-bfcb-a51d25158e8d" />
 
+Observations:
 
+- ***MTt4s*** another 2+% performance improvement for dycore timing
+- ***MTso*** 10% improvement
 
 
 ## Profile barrier effects on optimized code performance comparison
