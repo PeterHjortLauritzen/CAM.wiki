@@ -1,5 +1,7 @@
 # Testing on 5400 cores (exactly 1 element per core)
 
+See results with 1920 cores (15 nodes) used default CESM3 coupled simulations!
+
 ## Code specifiers:
 
 - **baseline**: cam_development out-of-the-box
