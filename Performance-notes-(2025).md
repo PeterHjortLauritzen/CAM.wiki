@@ -98,4 +98,7 @@ Same plot but for MTt4s:
 
 With approximately 3x more tracers the timing seems reasonabel (fvm_reconstruction_mod timing goes from ~2s to about ~8s).
 
+# Testing on 1920 cores / 15 node s (some cores with 2 elements and some with 3)
+<img width="1537" height="693" alt="Screenshot 2025-10-23 at 4 16 02 PM" src="https://github.com/user-attachments/assets/ba1e337b-8e65-4eff-8146-170e31b8e4dd" />
+
 
