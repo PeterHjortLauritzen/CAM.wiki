@@ -66,8 +66,8 @@ With the introduction of reference profiles in hyperviscosity operation and in P
 se_sponge_del4_lev             =  1
 se_sponge_del4_nu_div_fac      =  1
 se_sponge_del4_nu_fac          =  1
-se_hypervis_subcycle           = 1
-se_nu_div=1E15
+se_hypervis_subcycle           =  1
+se_nu_div                      =  1E15
 ```
 
 Here are performance results:
