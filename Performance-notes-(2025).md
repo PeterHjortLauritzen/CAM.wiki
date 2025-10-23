@@ -57,6 +57,25 @@ Observations:
 - ***OptDennis*** is a clear win with ~3% speed-up of the dycore and no improvement or slight degradation with the other optimizations.
 
 
+## Science acceleration
+
+With the introduction of reference profiles in hyperviscosity operation and in PGF, we no longer need increased divergence damping (at least not for numerical noise perspective). Namelist changes for this "optimization" are:
+
+'''
+se_sponge_del4_lev             =  1
+se_sponge_del4_nu_div_fac              =  1
+se_sponge_del4_nu_fac          =  1
+se_hypervis_subcycle           = 1
+se_nu_div=1E15
+'''
+
+Here are performance results:
+
+<img width="1526" height="693" alt="Screenshot 2025-10-23 at 1 08 47 PM" src="https://github.com/user-attachments/assets/2a8a1b24-4c6c-4b85-bfcb-a51d25158e8d" />
+
+
+
+
 ## Profile barrier effects on optimized code performance comparison
 
 Below we compare OptDennis code with the baseline with and without profile barrier:
