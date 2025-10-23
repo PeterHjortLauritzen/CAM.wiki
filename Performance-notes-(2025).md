@@ -117,4 +117,9 @@ Observations:
 - In MTso condiguration dynamics versus physics is 50-50 split
 - Interestingly MTt4s has the same split (so tracer advection got much mor expensive but so did physics)
 
+# MTt4s versus MTso physics ac timings
+
+<img width="942" height="696" alt="Screenshot 2025-10-23 at 5 13 12 PM" src="https://github.com/user-attachments/assets/b981e033-9a97-4259-900e-7e4dc567043f" />
+
+
 
