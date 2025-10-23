@@ -59,7 +59,7 @@ Observations:
 
 ## Science acceleration
 
-With the introduction of reference profiles in hyperviscosity operation and in PGF, we no longer need increased divergence damping (at least not for numerical noise perspective). Namelist changes for this "optimization" are:
+With the introduction of reference profiles in hyperviscosity operation and in PGF, we no longer need increased divergence damping (at least not from a numerical noise perspective). Namelist changes for this "optimization" are:
 
 '''
 se_sponge_del4_lev             =  1
