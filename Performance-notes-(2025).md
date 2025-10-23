@@ -45,7 +45,7 @@ Observations:
 - ***dyn_run*** Significant ~18% speed-up of entire dycore
 - ***prim_advance_mod, advance_hypervis, compute_and_apply_rhs*** No code changes but significant speed-up regardless
 - ***fvm_reconstruction_mod*** OptDennis does not significant speed up this code but dycore runs faster!
-- ***fvm_reconstruction_mod*** OptDennisOptSFOptReconLau (the optimzations in slope_limiter) speeds-up fvm_reconsutrction_mod by ~12%
+- ***fvm_reconstruction_mod*** OptDennisOptSFOptReconLau (the optimzations in slope_limiter) speeds-up fvm_reconstruction_mod by ~12%
 - Note that the load-imbalances are reduced with the optimizations!
 
 ## Optimizations with MTso compset; PEs=5400
