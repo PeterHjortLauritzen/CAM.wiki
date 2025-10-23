@@ -27,7 +27,7 @@
   ...
 ```
 
-- **OptDennisOptSFOptReconLau**: OptDennisOptSF plus subroutine slope_limiter rewrite
+- **OptDennisOptSFOptReconLau**: OptDennisOptSF plus subroutine slope_limiter rewrites
 
 ## Compsets used:
 
