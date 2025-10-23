@@ -101,6 +101,20 @@ Same plot but for MTt4s:
 With approximately 3x more tracers the timing seems reasonabel (fvm_reconstruction_mod timing goes from ~2s to about ~8s).
 
 # Testing on 1920 cores / 15 node s (some cores with 2 elements and some with 3)
+
 <img width="1537" height="693" alt="Screenshot 2025-10-23 at 4 16 02 PM" src="https://github.com/user-attachments/assets/ba1e337b-8e65-4eff-8146-170e31b8e4dd" />
+
+Observations:
+
+- Improvement less impressive but still significant
+
+# Physics versus dynamics
+
+<img width="1617" height="693" alt="Screenshot 2025-10-23 at 4 37 52 PM" src="https://github.com/user-attachments/assets/915612ad-c842-478e-89b2-63a97d50a47d" />
+
+Observations:
+
+- In MTso condiguration dynamics versus physics is 50-50 split
+- Interestingly MTt4s has the same split (so tracer advection got much mor expensive but so did physics)
 
 
